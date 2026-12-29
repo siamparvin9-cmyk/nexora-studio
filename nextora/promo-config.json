@@ -14,10 +14,10 @@
     },
     {
       "code": "S123456",
-      "discountPercent": 30,
+      "discountPercent": 60,
       "active": true,
-      "label_en": "Special — 30% OFF",
-      "label_bn": "স্পেশাল — ৩০% ছাড়",
+      "label_en": "Special — 60% OFF",
+      "label_bn": "স্পেশাল — ৬০% ছাড়",
       "expires": "2027-01-31"
     }
   ]

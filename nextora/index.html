@@ -1,242 +1,705 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saffron & Silk | Fine Dining</title>
+<title>NEXORA STUDIO — Ultra Premium 3D Websites</title>
+<meta name="description" content="Nexora Studio — ultra premium luxury 3D websites for restaurants, salons, cafes and brands. বাংলা · English · हिन्दी · اردو · Русский · Español · پښتو">
 <style>
-  :root {
-    --gold: #c9a227;
-    --gold-light: #e8cf7a;
-    --black: #0b0b0b;
-    --charcoal: #151515;
-    --ivory: #f5f0e6;
-    --muted: #a9a293;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Georgia", "Noto Serif Bengali", serif;
-    background: var(--black);
-    color: var(--ivory);
-    line-height: 1.6;
-  }
-  nav {
-    position: fixed; top: 0; width: 100%; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.2rem 6%;
-    background: rgba(11,11,11,0.85); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(201,162,39,0.2);
-  }
-  .logo { color: var(--gold); font-size: 1.5rem; letter-spacing: 2px; }
-  nav ul { list-style: none; display: flex; gap: 2rem; }
-  nav a { color: var(--ivory); text-decoration: none; font-size: 0.95rem; transition: color .3s; }
-  nav a:hover { color: var(--gold); }
-
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
-                radial-gradient(circle at 30% 20%, #3a2a08, #0b0b0b 70%);
-    padding: 2rem;
-  }
-  .hero small { color: var(--gold); letter-spacing: 6px; text-transform: uppercase; font-size: 0.8rem; }
-  .hero h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 400; margin: 1rem 0; }
-  .hero p { color: var(--muted); max-width: 560px; margin-bottom: 2rem; }
-  .btn {
-    display: inline-block; padding: 0.9rem 2.2rem; border: 1px solid var(--gold);
-    color: var(--gold); text-decoration: none; letter-spacing: 1px;
-    transition: all .35s; background: transparent; cursor: pointer; font-family: inherit;
-  }
-  .btn:hover { background: var(--gold); color: var(--black); }
-  .btn.solid { background: var(--gold); color: var(--black); }
-
-  section { padding: 6rem 6%; }
-  .section-title { text-align: center; margin-bottom: 3rem; }
-  .section-title small { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: 0.75rem; }
-  .section-title h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-top: .5rem; }
-
-  .about { background: var(--charcoal); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .about-box { height: 380px; background: linear-gradient(135deg, #3a2a08, #1a1a1a); border: 1px solid rgba(201,162,39,.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; }
-  .about p { color: var(--muted); margin-bottom: 1rem; }
-
-  .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
-  .tab { background: none; border: 1px solid rgba(201,162,39,.4); color: var(--ivory); padding: .6rem 1.4rem; cursor: pointer; font-family: inherit; transition: .3s; }
-  .tab.active, .tab:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
-  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-  .menu-item { border-bottom: 1px dashed rgba(201,162,39,.3); padding-bottom: 1rem; }
-  .menu-item h3 { font-weight: 400; display: flex; justify-content: space-between; gap: 1rem; }
-  .menu-item h3 span { color: var(--gold); }
-  .menu-item p { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
-
-  .gallery { background: var(--charcoal); }
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .gallery-grid div { height: 240px; background: linear-gradient(135deg, #2a2010, #111); border: 1px solid rgba(201,162,39,.15); display: flex; align-items: center; justify-content: center; color: var(--muted); transition: transform .4s, border-color .4s; }
-  .gallery-grid div:hover { transform: scale(1.03); border-color: var(--gold); }
-
-  .reservation { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  form { display: grid; gap: 1rem; }
-  input, select, textarea {
-    background: transparent; border: 1px solid rgba(201,162,39,.35); color: var(--ivory);
-    padding: .9rem; font-family: inherit; font-size: 1rem;
-  }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-  select option { background: var(--black); }
-  .info p { margin-bottom: 1.2rem; color: var(--muted); }
-  .info strong { color: var(--gold); font-weight: 400; display: block; }
-
-  footer { text-align: center; padding: 2.5rem; border-top: 1px solid rgba(201,162,39,.2); color: var(--muted); font-size: .85rem; }
-
-  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--gold); color: var(--black); padding: 1rem 1.5rem; transform: translateY(150%); transition: transform .5s; z-index: 200; }
-  .toast.show { transform: translateY(0); }
-
-  @media (max-width: 800px) {
-    nav ul { display: none; }
-    .about, .reservation { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; }
-  }
+:root{
+  --gold:#c9a227; --gold2:#e8cf7a; --gold3:#8a6d14;
+  --black:#070605; --char:#12100c; --char2:#1a1710;
+  --ivory:#f5efe0; --muted:#b3a98f; --line:rgba(201,162,39,.28);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Noto Serif Bengali","Noto Naskh Arabic",serif;background:var(--black);color:var(--ivory);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--gold);color:#000}
+a{color:var(--gold2)}
+/* ---------- motion background ---------- */
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:.16}
+.glow.a{background:#c9a227;top:-25vmax;left:-18vmax;animation:drift 16s ease-in-out infinite alternate}
+.glow.b{background:#6b4e00;bottom:-28vmax;right:-18vmax;animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.15)}}
+main,nav,footer{position:relative;z-index:1}
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 5%;background:rgba(7,6,5,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:1.35rem;letter-spacing:4px;color:var(--gold2);white-space:nowrap}
+.logo b{color:var(--ivory);font-weight:400}
+.navlinks{display:flex;gap:1.6rem;list-style:none}
+.navlinks a{color:var(--ivory);text-decoration:none;font-size:.92rem;transition:color .3s}
+.navlinks a:hover{color:var(--gold2)}
+/* language switcher */
+.langwrap{display:flex;align-items:center;gap:.5rem}
+.langwrap span{font-size:.78rem;color:var(--muted);letter-spacing:1px}
+#langSel{background:#16130d;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:.45rem .9rem;font-family:inherit;font-size:.95rem;cursor:pointer;outline:none}
+#langSel option{background:#12100c;color:var(--ivory)}
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 6% 5rem;
+  background:radial-gradient(ellipse at 50% -10%,rgba(201,162,39,.22),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(138,109,20,.14),transparent 50%)}
+.hero small{color:var(--gold2);letter-spacing:7px;text-transform:uppercase;font-size:.78rem;animation:rise 1s ease both}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:400;line-height:1.08;margin:1.1rem 0;animation:rise 1s .12s ease both}
+.hero h1 .shine{background:linear-gradient(100deg,#8a6d14,#e8cf7a 35%,#fff6d8 50%,#e8cf7a 65%,#8a6d14);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero p{color:var(--muted);max-width:640px;font-size:1.08rem;animation:rise 1s .24s ease both}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.2rem;animation:rise 1s .36s ease both}
+.btn{display:inline-block;padding:.95rem 2.3rem;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;letter-spacing:1px;border-radius:999px;transition:all .35s;background:transparent;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{background:var(--gold);color:#000;transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,39,.28)}
+.btn.solid{background:linear-gradient(120deg,var(--gold3),var(--gold),var(--gold2));color:#0b0903;border-color:transparent;font-weight:700}
+/* Jarvis orb face */
+.orb{width:118px;height:118px;border-radius:50%;margin:2.6rem auto 0;position:relative;
+  background:radial-gradient(circle at 34% 28%,#fff3cf,#e8cf7a 26%,#c9a227 55%,#5e470c 100%);
+  box-shadow:0 0 0 1px rgba(232,207,122,.5),0 0 55px rgba(201,162,39,.45),inset 0 -18px 34px rgba(0,0,0,.45);
+  animation:float 4.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.orb .eye{position:absolute;top:42px;width:13px;height:13px;border-radius:50%;background:#171106;animation:blink 4.6s infinite}
+.orb .eye.l{left:34px}.orb .eye.r{right:34px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.orb .mouth{position:absolute;left:50%;bottom:30px;width:36px;height:16px;transform:translateX(-50%);border-bottom:4px solid #171106;border-radius:50%;animation:talk 2.8s ease-in-out infinite}
+@keyframes talk{0%,100%{height:8px}50%{height:19px}}
+.orbname{margin-top:.9rem;color:var(--muted);font-size:.85rem;letter-spacing:3px}
+/* ---------- sections ---------- */
+section{padding:6rem 6%}
+.stitle{text-align:center;margin-bottom:3rem}
+.stitle small{color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font-size:.74rem}
+.stitle h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;margin-top:.5rem}
+.stitle p{color:var(--muted);max-width:620px;margin:.8rem auto 0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* category search */
+.searchbar{max-width:640px;margin:0 auto 2.4rem;display:flex;gap:.7rem}
+.searchbar input{flex:1;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;color:var(--ivory);padding:1rem 1.5rem;font-family:inherit;font-size:1.02rem;outline:none;transition:border-color .3s,box-shadow .3s}
+.searchbar input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.15)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.2rem;max-width:1150px;margin:0 auto}
+.cat{background:linear-gradient(160deg,var(--char2),var(--char));border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.4rem;transition:transform .35s,border-color .35s,box-shadow .35s;cursor:pointer}
+.cat:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.55)}
+.cat .ic{font-size:1.9rem;color:var(--gold2)}
+.cat h3{font-weight:400;font-size:1.18rem;margin:.6rem 0 .3rem}
+.cat p{color:var(--muted);font-size:.9rem}
+.cat.hide{display:none}
+#noCat{display:none;text-align:center;color:var(--muted);padding:1rem}
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;max-width:1150px;margin:0 auto;align-items:stretch}
+.pkg{background:linear-gradient(165deg,var(--char2),#0d0b07);border:1px solid var(--line);border-radius:24px;padding:2.3rem 1.9rem;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.pkg:hover{transform:translateY(-7px);border-color:var(--gold)}
+.pkg.hot{border-color:var(--gold);box-shadow:0 0 44px rgba(201,162,39,.22);position:relative}
+.pkg .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--gold),var(--gold2));color:#0b0903;font-size:.74rem;letter-spacing:2px;padding:.32rem 1.1rem;border-radius:999px;font-weight:700;white-space:nowrap}
+.pkg h3{font-weight:400;letter-spacing:2px;color:var(--gold2);font-size:1.05rem;text-transform:uppercase}
+.price{font-size:2.5rem;margin:.9rem 0 .1rem}
+.price .cur{font-size:1.3rem;color:var(--gold2)}
+.oldprice{color:var(--muted);text-decoration:line-through;min-height:1.5em;font-size:1rem}
+.save{color:#9ed48a;font-size:.9rem;min-height:1.4em}
+.pkg ul{list-style:none;margin:1.2rem 0 1.8rem;color:var(--muted);font-size:.96rem;flex:1}
+.pkg li{padding:.38rem 0;border-bottom:1px dashed rgba(201,162,39,.16)}
+.pkg li::before{content:"✦ ";color:var(--gold)}
+/* promo */
+.promo{max-width:760px;margin:3rem auto 0;background:linear-gradient(150deg,rgba(201,162,39,.13),rgba(201,162,39,.03));border:1px dashed var(--gold);border-radius:24px;padding:2.1rem;text-align:center}
+.promo h3{font-weight:400;font-size:1.5rem}
+.promo p{color:var(--muted);margin:.5rem 0 1.3rem}
+.promorow{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.promorow input{background:#0d0b07;border:1px solid var(--line);border-radius:999px;color:var(--gold2);padding:.85rem 1.4rem;font-family:inherit;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;outline:none;text-align:center}
+.promorow input:focus{border-color:var(--gold)}
+#promoMsg{margin-top:1rem;min-height:1.6em;font-size:.98rem}
+#promoMsg.ok{color:#9ed48a}#promoMsg.bad{color:#e88a7a}
+/* payment */
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1.1rem;max-width:1150px;margin:0 auto}
+.pay{background:var(--char);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.3rem;text-align:center;transition:transform .3s,border-color .3s}
+.pay:hover{transform:translateY(-4px);border-color:var(--gold)}
+.pay .ic{font-size:1.8rem}
+.pay h3{font-weight:400;margin:.5rem 0 .2rem;font-size:1.08rem}
+.pay p{color:var(--muted);font-size:.86rem}
+.shot{max-width:820px;margin:2.4rem auto 0;text-align:center;border:1px solid var(--gold);border-radius:18px;padding:1.6rem;background:rgba(201,162,39,.07);font-size:1.05rem}
+.shot b{color:var(--gold2)}
+/* contact: two options */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.opt{background:linear-gradient(160deg,var(--char2),var(--char));border:1px solid var(--line);border-radius:24px;padding:2.4rem 2rem;text-align:center;transition:border-color .3s,transform .3s}
+.opt:hover{border-color:var(--gold);transform:translateY(-5px)}
+.opt .ic{font-size:2.4rem}
+.opt h3{font-weight:400;font-size:1.45rem;margin:.7rem 0 .4rem}
+.opt p{color:var(--muted);margin-bottom:1.5rem}
+.opt .row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+#recBtn.recording{background:#8f1d1d;border-color:#e88a7a;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(232,138,122,.18)}}
+#voiceAudio{width:100%;margin-top:1.1rem;display:none}
+#voiceMsg{color:var(--muted);font-size:.9rem;margin-top:.8rem;min-height:1.5em}
+footer{text-align:center;padding:3rem 6%;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .logo{margin-bottom:.6rem}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translate(-50%,180%);background:linear-gradient(120deg,var(--gold),var(--gold2));color:#0b0903;padding:1rem 1.8rem;border-radius:999px;z-index:200;transition:transform .5s;font-weight:700;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+[dir="rtl"] .navlinks,[dir="rtl"] .cta,[dir="rtl"] .promorow,[dir="rtl"] .opt .row{flex-direction:row-reverse}
+@media(max-width:860px){.navlinks{display:none}.langwrap span{display:none}section{padding:4.2rem 5%}}
 </style>
 </head>
 <body>
+<canvas id="dust"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
 
 <nav>
-  <div class="logo">Saffron & Silk</div>
-  <ul>
-    <li><a href="#about">আমাদের গল্প</a></li>
-    <li><a href="#menu">মেনু</a></li>
-    <li><a href="#gallery">গ্যালারি</a></li>
-    <li><a href="#reserve">রিজার্ভেশন</a></li>
+  <div class="logo">NEXORA <b>STUDIO</b></div>
+  <ul class="navlinks">
+    <li><a href="#categories" data-i18n="navCat">ক্যাটাগরি</a></li>
+    <li><a href="#packages" data-i18n="navPkg">প্যাকেজ</a></li>
+    <li><a href="#payment" data-i18n="navPay">পেমেন্ট</a></li>
+    <li><a href="#contact" data-i18n="navContact">যোগাযোগ</a></li>
   </ul>
+  <div class="langwrap">
+    <span data-i18n="langLabel">ভাষা</span>
+    <select id="langSel" aria-label="Language">
+      <option value="bn">বাংলা</option>
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ur">اردو</option>
+      <option value="ru">Русский</option>
+      <option value="es">Español</option>
+      <option value="ps">پښتو</option>
+      <option value="ar">العربية</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
 </nav>
 
+<main>
+<!-- HERO -->
 <header class="hero">
-  <small>Fine Dining · Since 2026</small>
-  <h1>Saffron & Silk</h1>
-  <p>ঐতিহ্যবাহী স্বাদ ও আধুনিক উপস্থাপনার এক অনন্য মেলবন্ধন। প্রতিটি পদ তৈরি হয় সেরা উপকরণ আর গভীর যত্নে।</p>
-  <a href="#reserve" class="btn solid">টেবিল বুক করুন</a>
+  <small data-i18n="heroSmall">Ultra Premium · Luxury 3D Websites</small>
+  <h1><span data-i18n="heroT1">আপনার ব্যবসার জন্য</span><br><span class="shine" data-i18n="heroT2">রাজকীয় ওয়েবসাইট</span></h1>
+  <p data-i18n="heroP">রেস্টুরেন্ট, স্যালন, ক্যাফে ও ব্র্যান্ডের জন্য সিনেমাটিক 3D মোশন ওয়েবসাইট — প্রথম দেখাতেই কাস্টমার মুগ্ধ, অর্ডার সরাসরি আপনার WhatsApp-এ।</p>
+  <div class="cta">
+    <a class="btn solid" href="#packages" data-i18n="ctaPrice">দাম দেখুন</a>
+    <a class="btn" href="#contact" data-i18n="ctaTalk">বসের সাথে কথা বলুন</a>
+  </div>
+  <div class="orb" aria-hidden="true"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div>
+  <div class="orbname">JARVIS · NEXORA</div>
 </header>
 
-<section id="about" class="about">
-  <div class="about-box">Chef's Signature Dish</div>
-  <div>
-    <div class="section-title" style="text-align:left">
-      <small>Our Story</small>
-      <h2>স্বাদের এক রাজকীয় যাত্রা</h2>
+<!-- CATEGORY SEARCH -->
+<section id="categories" class="reveal">
+  <div class="stitle">
+    <small data-i18n="catSmall">Categories</small>
+    <h2 data-i18n="catTitle">আপনার ব্যবসা খুঁজুন</h2>
+    <p data-i18n="catP">ক্যাটাগরি সার্চ করুন — প্রতিটি ব্যবসার জন্য আলাদা ডিজাইন, মেনু, গ্যালারি ও অনলাইন অর্ডার।</p>
+  </div>
+  <div class="searchbar"><input id="catSearch" type="search" data-i18n-ph="catPh" placeholder="সার্চ করুন… যেমন: রেস্টুরেন্ট, salon, cafe"></div>
+  <div class="cats" id="catGrid"></div>
+  <p id="noCat" data-i18n="catNone">কিছু পাওয়া যায়নি — অন্য শব্দে সার্চ করুন, অথবা বসকে জিজ্ঞেস করুন।</p>
+</section>
+
+<!-- PACKAGES + PROMO -->
+<section id="packages" class="reveal">
+  <div class="stitle">
+    <small data-i18n="pkgSmall">Packages</small>
+    <h2 data-i18n="pkgTitle">প্যাকেজ ও দাম</h2>
+    <p data-i18n="pkgP">প্রোমো কোড বসালেই দাম সাথে সাথে কমে যাবে।</p>
+  </div>
+  <div class="pkgs">
+    <div class="pkg">
+      <h3 data-i18n="basic">Basic</h3>
+      <div class="oldprice" data-old="5000"></div>
+      <div class="price"><span class="cur">৳</span><span data-price="5000">5,000</span></div>
+      <div class="save" data-save="5000"></div>
+      <ul>
+        <li data-i18n="b1">প্রিমিয়াম হোমপেজ ডিজাইন</li>
+        <li data-i18n="b2">মেনু / সার্ভিস সেকশন</li>
+        <li data-i18n="b3">WhatsApp অর্ডার বাটন</li>
+        <li data-i18n="b4">মোবাইল ফ্রেন্ডলি</li>
+      </ul>
+      <a class="btn" href="#contact" data-i18n="order">অর্ডার করুন</a>
     </div>
-    <p>Saffron & Silk-এর যাত্রা শুরু হয়েছে একটি সাধারণ বিশ্বাস থেকে: খাবার শুধু পেট ভরায় না, স্মৃতি গড়ে।</p>
-    <p>আমাদের শেফ দেশ-বিদেশের রান্না থেকে অনুপ্রাণিত হয়ে প্রতিটি পদে নতুনত্ব যোগ করেন, তবু মূল স্বাদের শেকড় অটুট রাখেন।</p>
-    <a href="#menu" class="btn">মেনু দেখুন</a>
+    <div class="pkg hot">
+      <span class="tag" data-i18n="popular">সবচেয়ে জনপ্রিয়</span>
+      <h3 data-i18n="premium">Premium</h3>
+      <div class="oldprice" data-old="15000"></div>
+      <div class="price"><span class="cur">৳</span><span data-price="15000">15,000</span></div>
+      <div class="save" data-save="15000"></div>
+      <ul>
+        <li data-i18n="p1">3D মোশন অ্যানিমেশন</li>
+        <li data-i18n="p2">গ্যালারি + রিজার্ভেশন ফর্ম</li>
+        <li data-i18n="p3">বাংলা + English ভাষা</li>
+        <li data-i18n="p4">Google Map + রিভিউ</li>
+        <li data-i18n="p5">ফ্রি হোমপেজ প্রিভিউ আগে</li>
+      </ul>
+      <a class="btn solid" href="#contact" data-i18n="order">অর্ডার করুন</a>
+    </div>
+    <div class="pkg">
+      <h3 data-i18n="ultra">Ultra Premium</h3>
+      <div class="oldprice" data-old="35000"></div>
+      <div class="price"><span class="cur">৳</span><span data-price="35000">35,000</span></div>
+      <div class="save" data-save="35000"></div>
+      <ul>
+        <li data-i18n="u1">সিনেমাটিক 3D + ভয়েস গাইড</li>
+        <li data-i18n="u2">সব ভাষা (বাংলা, English, हिन्दी, اردو…)</li>
+        <li data-i18n="u3">অনলাইন পেমেন্ট সেকশন</li>
+        <li data-i18n="u4">প্রোমো কোড সিস্টেম</li>
+        <li data-i18n="u5">সবচেয়ে লাক্সারি ডিজাইন</li>
+      </ul>
+      <a class="btn" href="#contact" data-i18n="order">অর্ডার করুন</a>
+    </div>
+  </div>
+
+  <div class="promo">
+    <h3>🎁 <span data-i18n="promoTitle">প্রোমো কোড</span></h3>
+    <p data-i18n="promoP">প্রোমো কোড একবারই ব্যবহার করা যাবে। কোড বসিয়ে Apply চাপুন — ছাড়ের দাম উপরে দেখাবে।</p>
+    <div class="promorow">
+      <input id="promoInput" type="text" placeholder="S123456" autocomplete="off">
+      <button class="btn solid" id="promoBtn" data-i18n="promoApply">Apply করুন</button>
+    </div>
+    <div id="promoMsg"></div>
   </div>
 </section>
 
-<section id="menu">
-  <div class="section-title">
-    <small>Our Menu</small>
-    <h2>সিগনেচার মেনু</h2>
+<!-- PAYMENT -->
+<section id="payment" class="reveal">
+  <div class="stitle">
+    <small data-i18n="paySmall">Payment</small>
+    <h2 data-i18n="payTitle">পেমেন্টের সব উপায়</h2>
+    <p data-i18n="payP">বাংলাদেশ, ভারত, পাকিস্তানসহ সারা বিশ্ব থেকে পেমেন্ট করা যাবে।</p>
   </div>
-  <div class="tabs">
-    <button class="tab active" data-cat="starter">স্টার্টার</button>
-    <button class="tab" data-cat="main">মেইন কোর্স</button>
-    <button class="tab" data-cat="dessert">ডেজার্ট</button>
-    <button class="tab" data-cat="drinks">পানীয়</button>
+  <div class="pays">
+    <div class="pay"><div class="ic">📱</div><h3>bKash</h3><p data-i18n="payBk">বিকাশে পেমেন্ট করুন</p></div>
+    <div class="pay"><div class="ic">📲</div><h3>Nagad</h3><p data-i18n="payNg">নগদে পেমেন্ট করুন</p></div>
+    <div class="pay"><div class="ic">🚀</div><h3>Rocket</h3><p data-i18n="payRk">রকেটে পেমেন্ট করুন</p></div>
+    <div class="pay"><div class="ic">🇮🇳</div><h3>UPI (India)</h3><p data-i18n="payUpi">ভারত থেকে UPI পেমেন্ট</p></div>
+    <div class="pay"><div class="ic">🇵🇰</div><h3>Pakistan · PKR</h3><p data-i18n="payPk">পাকিস্তানি রুপিতে পেমেন্ট</p></div>
+    <div class="pay"><div class="ic">🏦</div><h3>Dutch-Bangla Bank</h3><p data-i18n="payDb">ডাচ-বাংলা ব্যাংক ট্রান্সফার</p></div>
+    <div class="pay"><div class="ic">🏛️</div><h3 data-i18n="payBankT">Bank Transfer</h3><p data-i18n="payBank">যেকোনো ব্যাংক থেকে ট্রান্সফার</p></div>
+    <div class="pay"><div class="ic">💳</div><h3 data-i18n="payCardT">Cards</h3><p data-i18n="payCard">ডেবিট / ক্রেডিট কার্ড</p></div>
   </div>
-  <div class="menu-grid" id="menuGrid"></div>
+  <div class="shot">📸 <b data-i18n="shotT">পেমেন্টের পর স্ক্রিনশট পাঠান</b><br><span data-i18n="shotP">bKash / Nagad / Rocket / UPI / ব্যাংক — যেভাবেই পেমেন্ট করুন, প্লিজ পেমেন্টের স্ক্রিনশটটি WhatsApp-এ পাঠিয়ে দিন। স্ক্রিনশট পেলেই কাজ শুরু হবে।</span></div>
 </section>
 
-<section id="gallery" class="gallery">
-  <div class="section-title">
-    <small>Gallery</small>
-    <h2>আমাদের পরিবেশ</h2>
+<!-- CONTACT: TWO OPTIONS -->
+<section id="contact" class="reveal">
+  <div class="stitle">
+    <small data-i18n="conSmall">Contact</small>
+    <h2 data-i18n="conTitle">যোগাযোগের দুটি উপায়</h2>
+    <p data-i18n="conP">কোনো সমস্যা বা প্রশ্ন থাকলে যেকোনো একটি বেছে নিন।</p>
   </div>
-  <div class="gallery-grid">
-    <div>ডাইনিং হল</div>
-    <div>ওয়াইন কর্নার</div>
-    <div>শেফের কিচেন</div>
-    <div>প্রাইভেট রুম</div>
-    <div>রুফটপ</div>
-    <div>ডেজার্ট বার</div>
+  <div class="two">
+    <div class="opt">
+      <div class="ic">👑</div>
+      <h3 data-i18n="bossT">বসের সাথে যোগাযোগ</h3>
+      <p data-i18n="bossP">সরাসরি বসের সাথে কথা বলুন — WhatsApp বা ইমেইলে।</p>
+      <div class="row">
+        <a class="btn solid" href="https://wa.me/8801864347422" target="_blank" rel="noopener">WhatsApp · 01864-347422</a>
+        <a class="btn" href="mailto:foyezsiam303@gmail.com">foyezsiam303@gmail.com</a>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="ic">🎙️</div>
+      <h3 data-i18n="voiceT">ভয়েস মেসেজ পাঠান</h3>
+      <p data-i18n="voiceP">লিখতে না চাইলে ভয়েস রেকর্ড করে শুনুন, তারপর WhatsApp-এ পাঠিয়ে দিন।</p>
+      <div class="row">
+        <button class="btn solid" id="recBtn" data-i18n="recStart">● রেকর্ড শুরু করুন</button>
+        <a class="btn" href="https://wa.me/8801864347422" target="_blank" rel="noopener" data-i18n="voiceSend">WhatsApp-এ পাঠান</a>
+      </div>
+      <audio id="voiceAudio" controls></audio>
+      <div id="voiceMsg"></div>
+    </div>
   </div>
 </section>
-
-<section id="reserve" class="reservation">
-  <div class="info">
-    <div class="section-title" style="text-align:left">
-      <small>Reservation</small>
-      <h2>আপনার টেবিল সংরক্ষণ করুন</h2>
-    </div>
-    <p><strong>ঠিকানা</strong>১২/এ, গুলশান অ্যাভিনিউ, ঢাকা</p>
-    <p><strong>খোলার সময়</strong>প্রতিদিন দুপুর ১২টা – রাত ১১টা</p>
-    <p><strong>ফোন</strong>+880 1XXX-XXXXXX</p>
-    <p><strong>ইমেইল</strong>hello@saffronandsilk.example</p>
-  </div>
-  <form id="resForm">
-    <input type="text" id="name" placeholder="আপনার নাম" required>
-    <input type="tel" id="phone" placeholder="মোবাইল নম্বর" required>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-      <input type="date" id="date" required>
-      <select id="guests">
-        <option>২ জন</option><option>৪ জন</option><option>৬ জন</option><option>৮+ জন</option>
-      </select>
-    </div>
-    <textarea id="note" rows="3" placeholder="বিশেষ অনুরোধ (ঐচ্ছিক)"></textarea>
-    <button type="submit" class="btn solid">রিজার্ভ করুন</button>
-  </form>
-</section>
+</main>
 
 <footer>
-  © 2026 Saffron & Silk · সর্বস্বত্ব সংরক্ষিত
+  <div class="logo">NEXORA <b>STUDIO</b></div>
+  <p>WhatsApp: 01864-347422 · Email: foyezsiam303@gmail.com</p>
+  <p data-i18n="foot">© 2026 Nexora Studio · সর্বস্বত্ব সংরক্ষিত</p>
 </footer>
 
-<div class="toast" id="toast">আপনার রিজার্ভেশন অনুরোধ গ্রহণ করা হয়েছে</div>
+<div class="toast" id="toast"></div>
 
 <script>
-  const menu = {
-    starter: [
-      { name: "সাফরন প্রন টেম্পুরা", price: "৳ ৭৫০", desc: "হলুদ-কেশর মাখানো চিংড়ি, মিষ্টি চিলি সস সহ" },
-      { name: "স্মোকড বিফ কাবাব", price: "৳ ৬৫০", desc: "ধোঁয়াটে স্বাদের মসলাযুক্ত কাবাব, মিন্ট চাটনি সহ" },
-      { name: "ট্রাফল মাশরুম সুপ", price: "৳ ৫৫০", desc: "ক্রিমি মাশরুম, ট্রাফল অয়েল ও ক্রাউটন" }
-    ],
-    main: [
-      { name: "রয়্যাল বিরিয়ানি", price: "৳ ১,৪৫০", desc: "দমে রান্না, কেশর ও ঘি-ভাতের সঙ্গে" },
-      { name: "স্লো-কুকড ল্যাম্ব শাক", price: "৳ ১,৮০০", desc: "১২ ঘণ্টা ধরে রান্না করা নরম মাংস" },
-      { name: "গ্রিলড সি বাস", price: "৳ ২,২০০", desc: "লেবু-বাটার সসে, রোস্টেড সবজির সঙ্গে" }
-    ],
-    dessert: [
-      { name: "কেশর রসমালাই", price: "৳ ৪৫০", desc: "ক্ষীরের মৃদু মিষ্টি স্বাদ, পেস্তা কুচি" },
-      { name: "ডার্ক চকোলেট লাভা", price: "৳ ৫৫০", desc: "গলা চকোলেট ও ভ্যানিলা আইসক্রিম" }
-    ],
-    drinks: [
-      { name: "রোজ লেমনেড", price: "৳ 350", desc: "গোলাপজল ও তাজা লেবুর রিফ্রেশিং মিশ্রণ" },
-      { name: "সাফরন মকটেল", price: "৳ 480", desc: "কেশর, আদা ও কমলার স্বাদ" },
-      { name: "কফি নাইট", price: "৳ 320", desc: "বিশেষ ব্লেন্ড এসপ্রেসো" }
-    ]
-  };
+/* ============================================================
+   PROMO CONFIG — বস নিজে যেকোনো সময় এখানে কোড/ছাড় বদলাতে পারবেন।
+   Boss can edit codes & discount % here anytime.
+   Each code: one-time use only (একবারই ব্যবহার করা যাবে).
+   ============================================================ */
+const PROMO_CONFIG = {
+  "S123456":      { discountPercent: 60, active: true,  oneTimeUse: true },
+  "BHARAT123456": { discountPercent: 60, active: true,  oneTimeUse: true }
+};
 
-  const grid = document.getElementById("menuGrid");
-  function renderMenu(cat) {
-    grid.innerHTML = menu[cat].map(item => `
-      <div class="menu-item">
-        <h3>${item.name} <span>${item.price}</span></h3>
-        <p>${item.desc}</p>
-      </div>`).join("");
+/* ================= i18n ================= */
+const I18N = {
+bn:{navCat:"ক্যাটাগরি",navPkg:"প্যাকেজ",navPay:"পেমেন্ট",navContact:"যোগাযোগ",langLabel:"ভাষা",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"আপনার ব্যবসার জন্য",heroT2:"রাজকীয় ওয়েবসাইট",
+heroP:"রেস্টুরেন্ট, স্যালন, ক্যাফে ও ব্র্যান্ডের জন্য সিনেমাটিক 3D মোশন ওয়েবসাইট — প্রথম দেখাতেই কাস্টমার মুগ্ধ, অর্ডার সরাসরি আপনার WhatsApp-এ।",
+ctaPrice:"দাম দেখুন",ctaTalk:"বসের সাথে কথা বলুন",
+catSmall:"Categories",catTitle:"আপনার ব্যবসা খুঁজুন",catP:"ক্যাটাগরি সার্চ করুন — প্রতিটি ব্যবসার জন্য আলাদা ডিজাইন, মেনু, গ্যালারি ও অনলাইন অর্ডার।",
+catPh:"সার্চ করুন… যেমন: রেস্টুরেন্ট, salon, cafe",catNone:"কিছু পাওয়া যায়নি — অন্য শব্দে সার্চ করুন, অথবা বসকে জিজ্ঞেস করুন।",
+pkgSmall:"Packages",pkgTitle:"প্যাকেজ ও দাম",pkgP:"প্রোমো কোড বসালেই দাম সাথে সাথে কমে যাবে।",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"সবচেয়ে জনপ্রিয়",order:"অর্ডার করুন",
+b1:"প্রিমিয়াম হোমপেজ ডিজাইন",b2:"মেনু / সার্ভিস সেকশন",b3:"WhatsApp অর্ডার বাটন",b4:"মোবাইল ফ্রেন্ডলি",
+p1:"3D মোশন অ্যানিমেশন",p2:"গ্যালারি + রিজার্ভেশন ফর্ম",p3:"বাংলা + English ভাষা",p4:"Google Map + রিভিউ",p5:"ফ্রি হোমপেজ প্রিভিউ আগে",
+u1:"সিনেমাটিক 3D + ভয়েস গাইড",u2:"সব ভাষা (বাংলা, English, हिन्दी, اردو…)",u3:"অনলাইন পেমেন্ট সেকশন",u4:"প্রোমো কোড সিস্টেম",u5:"সবচেয়ে লাক্সারি ডিজাইন",
+promoTitle:"প্রোমো কোড",promoP:"প্রোমো কোড একবারই ব্যবহার করা যাবে। কোড বসিয়ে Apply চাপুন — ছাড়ের দাম উপরে দেখাবে।",promoApply:"Apply করুন",
+promoOk:"✅ প্রোমো কোড চালু হয়েছে — {d}% ছাড়! (একবারই ব্যবহারযোগ্য)",promoBad:"❌ এই কোডটি সঠিক নয়। আবার চেষ্টা করুন।",promoUsed:"⚠️ এই কোডটি আগেই ব্যবহার করা হয়েছে — একবারই ব্যবহার করা যায়।",
+saveTxt:"আপনি বাঁচালেন ৳{a}",
+paySmall:"Payment",payTitle:"পেমেন্টের সব উপায়",payP:"বাংলাদেশ, ভারত, পাকিস্তানসহ সারা বিশ্ব থেকে পেমেন্ট করা যাবে।",
+payBk:"বিকাশে পেমেন্ট করুন",payNg:"নগদে পেমেন্ট করুন",payRk:"রকেটে পেমেন্ট করুন",payUpi:"ভারত থেকে UPI পেমেন্ট",
+payPk:"পাকিস্তানি রুপিতে পেমেন্ট",payDb:"ডাচ-বাংলা ব্যাংক ট্রান্সফার",payBankT:"Bank Transfer",payBank:"যেকোনো ব্যাংক থেকে ট্রান্সফার",
+payCardT:"Cards",payCard:"ডেবিট / ক্রেডিট কার্ড",
+shotT:"পেমেন্টের পর স্ক্রিনশট পাঠান",shotP:"bKash / Nagad / Rocket / UPI / ব্যাংক — যেভাবেই পেমেন্ট করুন, প্লিজ পেমেন্টের স্ক্রিনশটটি WhatsApp-এ পাঠিয়ে দিন। স্ক্রিনশট পেলেই কাজ শুরু হবে।",
+conSmall:"Contact",conTitle:"যোগাযোগের দুটি উপায়",conP:"কোনো সমস্যা বা প্রশ্ন থাকলে যেকোনো একটি বেছে নিন।",
+bossT:"বসের সাথে যোগাযোগ",bossP:"সরাসরি বসের সাথে কথা বলুন — WhatsApp বা ইমেইলে।",
+voiceT:"ভয়েস মেসেজ পাঠান",voiceP:"লিখতে না চাইলে ভয়েস রেকর্ড করে শুনুন, তারপর WhatsApp-এ পাঠিয়ে দিন।",
+recStart:"● রেকর্ড শুরু করুন",recStop:"■ রেকর্ড বন্ধ করুন",voiceSend:"WhatsApp-এ পাঠান",
+recDone:"✅ রেকর্ড হয়েছে — শুনে দেখুন, তারপর WhatsApp-এ পাঠিয়ে দিন।",recNo:"এই ব্রাউজারে রেকর্ড করা যাচ্ছে না — সরাসরি WhatsApp-এ ভয়েস পাঠান।",
+foot:"© 2026 Nexora Studio · সর্বস্বত্ব সংরক্ষিত"},
+en:{navCat:"Categories",navPkg:"Packages",navPay:"Payment",navContact:"Contact",langLabel:"Language",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"A Royal Website",heroT2:"For Your Business",
+heroP:"Cinematic 3D motion websites for restaurants, salons, cafes and brands — customers fall in love at first sight, orders land straight on your WhatsApp.",
+ctaPrice:"See Prices",ctaTalk:"Talk to the Boss",
+catSmall:"Categories",catTitle:"Find Your Business",catP:"Search a category — every business gets its own design, menu, gallery and online ordering.",
+catPh:"Search… e.g. restaurant, salon, cafe",catNone:"Nothing found — try another word, or ask the boss.",
+pkgSmall:"Packages",pkgTitle:"Packages & Prices",pkgP:"Enter a promo code and prices drop instantly.",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"Most Popular",order:"Order Now",
+b1:"Premium homepage design",b2:"Menu / services section",b3:"WhatsApp order button",b4:"Mobile friendly",
+p1:"3D motion animation",p2:"Gallery + reservation form",p3:"Bangla + English",p4:"Google Map + reviews",p5:"Free homepage preview first",
+u1:"Cinematic 3D + voice guide",u2:"All languages (বাংলা, English, हिन्दी, اردو…)",u3:"Online payment section",u4:"Promo code system",u5:"The most luxury design",
+promoTitle:"Promo Code",promoP:"A promo code can be used only once. Enter the code and press Apply — discounted prices show above.",promoApply:"Apply",
+promoOk:"✅ Promo applied — {d}% OFF! (one-time use)",promoBad:"❌ This code is not correct. Please try again.",promoUsed:"⚠️ This code was already used — it works only once.",
+saveTxt:"You save ৳{a}",
+paySmall:"Payment",payTitle:"Every Way to Pay",payP:"Pay from Bangladesh, India, Pakistan and anywhere in the world.",
+payBk:"Pay with bKash",payNg:"Pay with Nagad",payRk:"Pay with Rocket",payUpi:"UPI payment from India",
+payPk:"Pay in Pakistani Rupees",payDb:"Dutch-Bangla Bank transfer",payBankT:"Bank Transfer",payBank:"Transfer from any bank",
+payCardT:"Cards",payCard:"Debit / credit cards",
+shotT:"Send a screenshot after payment",shotP:"However you pay — bKash / Nagad / Rocket / UPI / bank — please send the payment screenshot on WhatsApp. Work starts as soon as we receive it.",
+conSmall:"Contact",conTitle:"Two Ways to Contact",conP:"Any problem or question — choose either option.",
+bossT:"Contact the Boss",bossP:"Talk directly with the boss — on WhatsApp or email.",
+voiceT:"Send a Voice Message",voiceP:"Don't want to type? Record your voice, listen, then send it on WhatsApp.",
+recStart:"● Start Recording",recStop:"■ Stop Recording",voiceSend:"Send on WhatsApp",
+recDone:"✅ Recorded — listen to it, then send it on WhatsApp.",recNo:"Recording is not available in this browser — send a voice note directly on WhatsApp.",
+foot:"© 2026 Nexora Studio · All rights reserved"},
+hi:{navCat:"श्रेणियाँ",navPkg:"पैकेज",navPay:"भुगतान",navContact:"संपर्क",langLabel:"भाषा",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"आपके व्यवसाय के लिए",heroT2:"शाही वेबसाइट",
+heroP:"रेस्टोरेंट, सैलून, कैफ़े और ब्रांड के लिए सिनेमैटिक 3D मोशन वेबसाइट — पहली नज़र में ग्राहक मंत्रमुग्ध, ऑर्डर सीधे आपके WhatsApp पर।",
+ctaPrice:"कीमत देखें",ctaTalk:"बॉस से बात करें",
+catSmall:"Categories",catTitle:"अपना व्यवसाय खोजें",catP:"श्रेणी खोजें — हर व्यवसाय के लिए अलग डिज़ाइन, मेनू, गैलरी और ऑनलाइन ऑर्डर।",
+catPh:"खोजें… जैसे: restaurant, salon, cafe",catNone:"कुछ नहीं मिला — दूसरा शब्द आज़माएँ, या बॉस से पूछें।",
+pkgSmall:"Packages",pkgTitle:"पैकेज और कीमत",pkgP:"प्रोमो कोड डालते ही कीमत तुरंत कम हो जाएगी।",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"सबसे लोकप्रिय",order:"ऑर्डर करें",
+b1:"प्रीमियम होमपेज डिज़ाइन",b2:"मेनू / सेवा अनुभाग",b3:"WhatsApp ऑर्डर बटन",b4:"मोबाइल फ्रेंडली",
+p1:"3D मोशन एनिमेशन",p2:"गैलरी + रिज़र्वेशन फ़ॉर्म",p3:"बांग्ला + English",p4:"Google Map + रिव्यू",p5:"पहले मुफ़्त होमपेज प्रीव्यू",
+u1:"सिनेमैटिक 3D + वॉइस गाइड",u2:"सभी भाषाएँ (বাংলা, English, हिन्दी, اردو…)",u3:"ऑनलाइन भुगतान अनुभाग",u4:"प्रोमो कोड सिस्टम",u5:"सबसे लग्ज़री डिज़ाइन",
+promoTitle:"प्रोमो कोड",promoP:"प्रोमो कोड केवल एक बार इस्तेमाल किया जा सकता है। कोड डालकर Apply दबाएँ — छूट वाली कीमत ऊपर दिखेगी।",promoApply:"Apply करें",
+promoOk:"✅ प्रोमो लागू — {d}% छूट! (केवल एक बार)",promoBad:"❌ यह कोड सही नहीं है। फिर कोशिश करें।",promoUsed:"⚠️ यह कोड पहले इस्तेमाल हो चुका है — केवल एक बार चलता है।",
+saveTxt:"आपने बचाए ৳{a}",
+paySmall:"Payment",payTitle:"भुगतान के सभी तरीके",payP:"बांग्लादेश, भारत, पाकिस्तान समेत दुनिया भर से भुगतान करें।",
+payBk:"bKash से भुगतान",payNg:"Nagad से भुगतान",payRk:"Rocket से भुगतान",payUpi:"भारत से UPI भुगतान",
+payPk:"पाकिस्तानी रुपये में भुगतान",payDb:"Dutch-Bangla Bank ट्रांसफ़र",payBankT:"Bank Transfer",payBank:"किसी भी बैंक से ट्रांसफ़र",
+payCardT:"Cards",payCard:"डेबिट / क्रेडिट कार्ड",
+shotT:"भुगतान के बाद स्क्रीनशॉट भेजें",shotP:"bKash / Nagad / Rocket / UPI / बैंक — जैसे भी भुगतान करें, कृपया भुगतान का स्क्रीनशॉट WhatsApp पर भेज दें। स्क्रीनशॉट मिलते ही काम शुरू होगा।",
+conSmall:"Contact",conTitle:"संपर्क के दो तरीके",conP:"कोई समस्या या सवाल हो तो कोई एक चुनें।",
+bossT:"बॉस से संपर्क",bossP:"सीधे बॉस से बात करें — WhatsApp या ईमेल पर।",
+voiceT:"वॉइस संदेश भेजें",voiceP:"लिखना नहीं चाहते? वॉइस रिकॉर्ड करें, सुनें, फिर WhatsApp पर भेज दें।",
+recStart:"● रिकॉर्ड शुरू करें",recStop:"■ रिकॉर्ड बंद करें",voiceSend:"WhatsApp पर भेजें",
+recDone:"✅ रिकॉर्ड हो गया — सुनकर WhatsApp पर भेज दें।",recNo:"इस ब्राउज़र में रिकॉर्डिंग उपलब्ध नहीं — सीधे WhatsApp पर वॉइस भेजें।",
+foot:"© 2026 Nexora Studio · सर्वाधिकार सुरक्षित"},
+ur:{navCat:"زمرے",navPkg:"پیکیجز",navPay:"ادائیگی",navContact:"رابطہ",langLabel:"زبان",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"آپ کے کاروبار کے لیے",heroT2:"شاہانہ ویب سائٹ",
+heroP:"ریسٹورنٹ، سیلون، کیفے اور برانڈز کے لیے سنیماٹک 3D موشن ویب سائٹ — پہلی نظر میں گاہک متاثر، آرڈر سیدھا آپ کے WhatsApp پر۔",
+ctaPrice:"قیمتیں دیکھیں",ctaTalk:"باس سے بات کریں",
+catSmall:"Categories",catTitle:"اپنا کاروبار تلاش کریں",catP:"زمرہ تلاش کریں — ہر کاروبار کے لیے الگ ڈیزائن، مینو، گیلری اور آن لائن آرڈر۔",
+catPh:"تلاش کریں… مثلاً restaurant, salon, cafe",catNone:"کچھ نہیں ملا — دوسرا لفظ آزمائیں، یا باس سے پوچھیں۔",
+pkgSmall:"Packages",pkgTitle:"پیکیجز اور قیمتیں",pkgP:"پرومو کوڈ ڈالتے ہی قیمت فوراً کم ہو جائے گی۔",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"سب سے مقبول",order:"آرڈر کریں",
+b1:"پریمیم ہوم پیج ڈیزائن",b2:"مینو / خدمات کا حصہ",b3:"WhatsApp آرڈر بٹن",b4:"موبائل فرینڈلی",
+p1:"3D موشن اینیمیشن",p2:"گیلری + ریزرویشن فارم",p3:"بنگلہ + English",p4:"Google Map + جائزے",p5:"پہلے مفت ہوم پیج پیش نظارہ",
+u1:"سنیماٹک 3D + وائس گائیڈ",u2:"تمام زبانیں (বাংলা, English, हिन्दी, اردو…)",u3:"آن لائن ادائیگی کا حصہ",u4:"پرومو کوڈ سسٹم",u5:"سب سے لگژری ڈیزائن",
+promoTitle:"پرومو کوڈ",promoP:"پرومو کوڈ صرف ایک بار استعمال ہو سکتا ہے۔ کوڈ ڈال کر Apply دبائیں — رعایت والی قیمت اوپر نظر آئے گی۔",promoApply:"Apply کریں",
+promoOk:"✅ پرومو لاگو — {d}% رعایت! (صرف ایک بار)",promoBad:"❌ یہ کوڈ درست نہیں۔ دوبارہ کوشش کریں۔",promoUsed:"⚠️ یہ کوڈ پہلے استعمال ہو چکا ہے — صرف ایک بار چلتا ہے۔",
+saveTxt:"آپ نے بچائے ৳{a}",
+paySmall:"Payment",payTitle:"ادائیگی کے تمام طریقے",payP:"بنگلہ دیش، بھارت، پاکستان سمیت دنیا بھر سے ادائیگی کریں۔",
+payBk:"bKash سے ادائیگی",payNg:"Nagad سے ادائیگی",payRk:"Rocket سے ادائیگی",payUpi:"بھارت سے UPI ادائیگی",
+payPk:"پاکستانی روپے میں ادائیگی",payDb:"Dutch-Bangla Bank ٹرانسفر",payBankT:"Bank Transfer",payBank:"کسی بھی بینک سے ٹرانسفر",
+payCardT:"Cards",payCard:"ڈیبٹ / کریڈٹ کارڈ",
+shotT:"ادائیگی کے بعد اسکرین شاٹ بھیجیں",shotP:"bKash / Nagad / Rocket / UPI / بینک — جیسے بھی ادائیگی کریں، براہ کرم ادائیگی کا اسکرین شاٹ WhatsApp پر بھیج دیں۔ اسکرین شاٹ ملتے ہی کام شروع ہو گا۔",
+conSmall:"Contact",conTitle:"رابطے کے دو طریقے",conP:"کوئی مسئلہ یا سوال ہو تو کوئی ایک چنیں۔",
+bossT:"باس سے رابطہ",bossP:"براہ راست باس سے بات کریں — WhatsApp یا ای میل پر۔",
+voiceT:"وائس پیغام بھیجیں",voiceP:"لکھنا نہیں چاہتے؟ وائس ریکارڈ کریں، سنیں، پھر WhatsApp پر بھیج دیں۔",
+recStart:"● ریکارڈ شروع کریں",recStop:"■ ریکارڈ بند کریں",voiceSend:"WhatsApp پر بھیجیں",
+recDone:"✅ ریکارڈ ہو گیا — سن کر WhatsApp پر بھیج دیں۔",recNo:"اس براؤزر میں ریکارڈنگ دستیاب نہیں — براہ راست WhatsApp پر وائس بھیجیں۔",
+foot:"© 2026 Nexora Studio · جملہ حقوق محفوظ"},
+ru:{navCat:"Категории",navPkg:"Пакеты",navPay:"Оплата",navContact:"Контакт",langLabel:"Язык",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"Королевский сайт",heroT2:"для вашего бизнеса",
+heroP:"Кинематографичные 3D-сайты с анимацией для ресторанов, салонов, кафе и брендов — клиент влюбляется с первого взгляда, заказы приходят прямо в WhatsApp.",
+ctaPrice:"Смотреть цены",ctaTalk:"Связаться с боссом",
+catSmall:"Categories",catTitle:"Найдите свой бизнес",catP:"Ищите категорию — у каждого бизнеса свой дизайн, меню, галерея и онлайн-заказ.",
+catPh:"Поиск… например: restaurant, salon, cafe",catNone:"Ничего не найдено — попробуйте другое слово или спросите босса.",
+pkgSmall:"Packages",pkgTitle:"Пакеты и цены",pkgP:"Введите промокод — цены снизятся мгновенно.",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"Самый популярный",order:"Заказать",
+b1:"Премиум-дизайн главной",b2:"Меню / услуги",b3:"Кнопка заказа WhatsApp",b4:"Удобно на телефоне",
+p1:"3D-анимация",p2:"Галерея + форма брони",p3:"Бенгальский + English",p4:"Google Map + отзывы",p5:"Сначала бесплатный превью",
+u1:"Киношный 3D + голосовой гид",u2:"Все языки (বাংলা, English, हिन्दी, اردو…)",u3:"Раздел онлайн-оплаты",u4:"Система промокодов",u5:"Самый роскошный дизайн",
+promoTitle:"Промокод",promoP:"Промокод можно использовать только один раз. Введите код и нажмите Apply — цена со скидкой появится выше.",promoApply:"Применить",
+promoOk:"✅ Промокод применён — скидка {d}%! (один раз)",promoBad:"❌ Этот код неверный. Попробуйте ещё раз.",promoUsed:"⚠️ Этот код уже использован — он работает только один раз.",
+saveTxt:"Вы экономите ৳{a}",
+paySmall:"Payment",payTitle:"Все способы оплаты",payP:"Платите из Бангладеш, Индии, Пакистана и любой страны мира.",
+payBk:"Оплата bKash",payNg:"Оплата Nagad",payRk:"Оплата Rocket",payUpi:"UPI из Индии",
+payPk:"Оплата в пакистанских рупиях",payDb:"Перевод Dutch-Bangla Bank",payBankT:"Bank Transfer",payBank:"Перевод из любого банка",
+payCardT:"Cards",payCard:"Дебетовые / кредитные карты",
+shotT:"Пришлите скриншот после оплаты",shotP:"Как бы вы ни платили — bKash / Nagad / Rocket / UPI / банк — пожалуйста, пришлите скриншот оплаты в WhatsApp. Работа начнётся сразу после получения.",
+conSmall:"Contact",conTitle:"Два способа связи",conP:"Есть проблема или вопрос — выберите любой вариант.",
+bossT:"Связаться с боссом",bossP:"Поговорите напрямую с боссом — в WhatsApp или по email.",
+voiceT:"Отправить голосовое сообщение",voiceP:"Не хотите писать? Запишите голос, прослушайте и отправьте в WhatsApp.",
+recStart:"● Начать запись",recStop:"■ Остановить запись",voiceSend:"Отправить в WhatsApp",
+recDone:"✅ Записано — прослушайте и отправьте в WhatsApp.",recNo:"Запись недоступна в этом браузере — отправьте голосовое прямо в WhatsApp.",
+foot:"© 2026 Nexora Studio · Все права защищены"},
+es:{navCat:"Categorías",navPkg:"Paquetes",navPay:"Pago",navContact:"Contacto",langLabel:"Idioma",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"Un sitio web real",heroT2:"para tu negocio",
+heroP:"Sitios web cinematográficos 3D con movimiento para restaurantes, salones, cafés y marcas — el cliente se enamora a primera vista y los pedidos llegan a tu WhatsApp.",
+ctaPrice:"Ver precios",ctaTalk:"Hablar con el jefe",
+catSmall:"Categories",catTitle:"Encuentra tu negocio",catP:"Busca una categoría — cada negocio tiene su propio diseño, menú, galería y pedidos en línea.",
+catPh:"Buscar… ej.: restaurant, salon, cafe",catNone:"No se encontró nada — prueba otra palabra o pregunta al jefe.",
+pkgSmall:"Packages",pkgTitle:"Paquetes y precios",pkgP:"Introduce un código promocional y los precios bajan al instante.",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"El más popular",order:"Pedir ahora",
+b1:"Diseño premium de inicio",b2:"Sección de menú / servicios",b3:"Botón de pedido WhatsApp",b4:"Adaptado a móvil",
+p1:"Animación 3D",p2:"Galería + formulario de reserva",p3:"Bengalí + English",p4:"Google Map + reseñas",p5:"Vista previa gratis primero",
+u1:"3D cinematográfico + guía de voz",u2:"Todos los idiomas (বাংলা, English, हिन्दी, اردو…)",u3:"Sección de pago en línea",u4:"Sistema de códigos promo",u5:"El diseño más lujoso",
+promoTitle:"Código promocional",promoP:"Un código promocional solo se puede usar una vez. Escríbelo y pulsa Apply — el precio con descuento aparece arriba.",promoApply:"Aplicar",
+promoOk:"✅ Promo aplicado — ¡{d}% de descuento! (un solo uso)",promoBad:"❌ Este código no es correcto. Inténtalo de nuevo.",promoUsed:"⚠️ Este código ya fue usado — solo funciona una vez.",
+saveTxt:"Ahorras ৳{a}",
+paySmall:"Payment",payTitle:"Todas las formas de pago",payP:"Paga desde Bangladés, India, Pakistán y cualquier parte del mundo.",
+payBk:"Pagar con bKash",payNg:"Pagar con Nagad",payRk:"Pagar con Rocket",payUpi:"Pago UPI desde India",
+payPk:"Pagar en rupias pakistaníes",payDb:"Transferencia Dutch-Bangla Bank",payBankT:"Bank Transfer",payBank:"Transferencia desde cualquier banco",
+payCardT:"Cards",payCard:"Tarjetas de débito / crédito",
+shotT:"Envía una captura tras el pago",shotP:"Pagues como pagues — bKash / Nagad / Rocket / UPI / banco — por favor envía la captura del pago por WhatsApp. El trabajo empieza al recibirla.",
+conSmall:"Contact",conTitle:"Dos formas de contacto",conP:"Cualquier problema o pregunta — elige una opción.",
+bossT:"Contactar al jefe",bossP:"Habla directamente con el jefe — por WhatsApp o email.",
+voiceT:"Enviar un mensaje de voz",voiceP:"¿No quieres escribir? Graba tu voz, escúchala y envíala por WhatsApp.",
+recStart:"● Empezar a grabar",recStop:"■ Detener grabación",voiceSend:"Enviar por WhatsApp",
+recDone:"✅ Grabado — escúchalo y envíalo por WhatsApp.",recNo:"La grabación no está disponible en este navegador — envía la nota de voz directamente por WhatsApp.",
+foot:"© 2026 Nexora Studio · Todos los derechos reservados"},
+ps:{navCat:"کټګورۍ",navPkg:"بستې",navPay:"تادیه",navContact:"اړیکه",langLabel:"ژبه",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"ستاسو د کاروبار لپاره",heroT2:"شاهي ویب پاڼه",
+heroP:"د رستورانتونو، سیلونونو، کیفو او برانډونو لپاره سینماټک 3D موشن ویب پاڼې — پیرودونکی په لومړي نظر مینه کوي، امرونه مستقیم ستاسو WhatsApp ته راځي۔",
+ctaPrice:"بیې وګورئ",ctaTalk:"له باس سره خبرې وکړئ",
+catSmall:"Categories",catTitle:"خپل کاروبار ومومئ",catP:"کټګوري ولټوئ — هر کاروبار خپل ډیزاین، مینو، ګالري او آنلاین امر لري۔",
+catPh:"ولټوئ… لکه restaurant, salon, cafe",catNone:"هیڅ ونه موندل شول — بله کلمه وازمایئ، یا له باس څخه وپوښتئ۔",
+pkgSmall:"Packages",pkgTitle:"بستې او بیې",pkgP:"پرومو کوډ واچوئ، بیې به سمدستي کمې شي۔",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"تر ټولو مشهور",order:"امر وکړئ",
+b1:"پریمیم کور پاڼې ډیزاین",b2:"مینو / خدماتو برخه",b3:"WhatsApp امر تڼۍ",b4:"موبایل لپاره مناسب",
+p1:"3D موشن انیمیشن",p2:"ګالري + ریزرویشن فورمه",p3:"بنګالي + English",p4:"Google Map + بیاکتنې",p5:"لومړی وړیا کور پاڼې کتنه",
+u1:"سینماټک 3D + غږ لارښود",u2:"ټولې ژبې (বাংলা, English, हिन्दी, اردو…)",u3:"آنلاین تادیې برخه",u4:"پرومو کوډ سیسټم",u5:"تر ټولو لوکس ډیزاین",
+promoTitle:"پرومو کوډ",promoP:"پرومو کوډ یوازې یو ځل کارول کیدی شي۔ کوډ واچوئ او Apply کېکاږئ — د تخفیف بیه پورته ښکاري۔",promoApply:"Apply کړئ",
+promoOk:"✅ پرومو ولګېد — {d}% تخفیف! (یوازې یو ځل)",promoBad:"❌ دا کوډ سم نه دی۔ بیا هڅه وکړئ۔",promoUsed:"⚠️ دا کوډ مخکې کارول شوی — یوازې یو ځل کار کوي۔",
+saveTxt:"تاسو خوندي کړل ৳{a}",
+paySmall:"Payment",payTitle:"د تادیې ټولې لارې",payP:"له بنګله دېش، هند، پاکستان او ټولې نړۍ څخه تادیه وکړئ۔",
+payBk:"په bKash تادیه",payNg:"په Nagad تادیه",payRk:"په Rocket تادیه",payUpi:"له هند څخه UPI تادیه",
+payPk:"په پاکستاني روپیو تادیه",payDb:"Dutch-Bangla Bank لیږد",payBankT:"Bank Transfer",payBank:"له هر بانک څخه لیږد",
+payCardT:"Cards",payCard:"ډیبټ / کریډټ کارتونه",
+shotT:"له تادیې وروسته سکرین شاټ واستوئ",shotP:"bKash / Nagad / Rocket / UPI / بانک — هر ډول تادیه وکړئ، مهرباني وکړئ د تادیې سکرین شاټ په WhatsApp واستوئ۔ کار د رسیدو سره سم پیل کیږي۔",
+conSmall:"Contact",conTitle:"د اړیکې دوه لارې",conP:"کومه ستونزه یا پوښتنه وي — یوه وټاکئ۔",
+bossT:"له باس سره اړیکه",bossP:"مستقیم له باس سره خبرې وکړئ — په WhatsApp یا ایمیل۔",
+voiceT:"غږیز پیغام واستوئ",voiceP:"لیکل نه غواړئ؟ غږ ثبت کړئ، واورئ، بیا یې په WhatsApp واستوئ۔",
+recStart:"● ثبت پیل کړئ",recStop:"■ ثبت بند کړئ",voiceSend:"په WhatsApp واستوئ",
+recDone:"✅ ثبت شو — واورئ او په WhatsApp یې واستوئ۔",recNo:"په دې براوزر کې ثبت شتون نه لري — مستقیم په WhatsApp غږ واستوئ۔",
+foot:"© 2026 Nexora Studio · ټول حقونه خوندي"},
+ar:{navCat:"الفئات",navPkg:"الباقات",navPay:"الدفع",navContact:"اتصل بنا",langLabel:"اللغة",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"موقع ملكي",heroT2:"لعملك التجاري",
+heroP:"مواقع ثلاثية الأبعاد سينمائية للمطاعم والصالونات والمقاهي والعلامات التجارية — العميل يعشق من أول نظرة، والطلبات تصل مباشرة إلى WhatsApp.",
+ctaPrice:"شاهد الأسعار",ctaTalk:"تحدث مع المدير",
+catSmall:"Categories",catTitle:"ابحث عن عملك",catP:"ابحث عن فئة — لكل عمل تصميمه وقائمته ومعرضه وطلباته عبر الإنترنت.",
+catPh:"ابحث… مثل restaurant, salon, cafe",catNone:"لم يتم العثور على شيء — جرّب كلمة أخرى أو اسأل المدير.",
+pkgSmall:"Packages",pkgTitle:"الباقات والأسعار",pkgP:"أدخل كود الخصم وستنخفض الأسعار فورًا.",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"الأكثر شعبية",order:"اطلب الآن",
+b1:"تصميم صفحة رئيسية فاخر",b2:"قسم القائمة / الخدمات",b3:"زر طلب WhatsApp",b4:"متوافق مع الجوال",
+p1:"رسوم متحركة ثلاثية الأبعاد",p2:"معرض + نموذج حجز",p3:"البنغالية + English",p4:"Google Map + التقييمات",p5:"معاينة مجانية أولًا",
+u1:"ثلاثي الأبعاد سينمائي + دليل صوتي",u2:"كل اللغات (বাংলা, English, हिन्दी, اردو…)",u3:"قسم الدفع عبر الإنترنت",u4:"نظام أكواد الخصم",u5:"أفخم تصميم",
+promoTitle:"كود الخصم",promoP:"يمكن استخدام كود الخصم مرة واحدة فقط. أدخل الكود واضغط Apply — سيظهر السعر بعد الخصم في الأعلى.",promoApply:"تطبيق",
+promoOk:"✅ تم تطبيق الخصم — {d}%! (مرة واحدة)",promoBad:"❌ هذا الكود غير صحيح. حاول مرة أخرى.",promoUsed:"⚠️ تم استخدام هذا الكود من قبل — يعمل مرة واحدة فقط.",
+saveTxt:"لقد وفرت ৳{a}",
+paySmall:"Payment",payTitle:"كل طرق الدفع",payP:"ادفع من بنغلاديش والهند وباكستان وأي مكان في العالم.",
+payBk:"الدفع عبر bKash",payNg:"الدفع عبر Nagad",payRk:"الدفع عبر Rocket",payUpi:"دفع UPI من الهند",
+payPk:"الدفع بالروبية الباكستانية",payDb:"تحويل Dutch-Bangla Bank",payBankT:"Bank Transfer",payBank:"تحويل من أي بنك",
+payCardT:"Cards",payCard:"بطاقات الخصم / الائتمان",
+shotT:"أرسل لقطة شاشة بعد الدفع",shotP:"مهما كانت طريقة الدفع — bKash / Nagad / Rocket / UPI / بنك — يرجى إرسال لقطة شاشة الدفع عبر WhatsApp. يبدأ العمل فور استلامها.",
+conSmall:"Contact",conTitle:"طريقتان للتواصل",conP:"أي مشكلة أو سؤال — اختر أي خيار.",
+bossT:"تواصل مع المدير",bossP:"تحدث مباشرة مع المدير — عبر WhatsApp أو البريد الإلكتروني.",
+voiceT:"أرسل رسالة صوتية",voiceP:"لا تريد الكتابة؟ سجّل صوتك، استمع إليه، ثم أرسله عبر WhatsApp.",
+recStart:"● ابدأ التسجيل",recStop:"■ أوقف التسجيل",voiceSend:"أرسل عبر WhatsApp",
+recDone:"✅ تم التسجيل — استمع إليه ثم أرسله عبر WhatsApp.",recNo:"التسجيل غير متاح في هذا المتصفح — أرسل رسالة صوتية مباشرة عبر WhatsApp.",
+foot:"© 2026 Nexora Studio · جميع الحقوق محفوظة"},
+fr:{navCat:"Catégories",navPkg:"Forfaits",navPay:"Paiement",navContact:"Contact",langLabel:"Langue",
+heroSmall:"Ultra Premium · Luxury 3D Websites",heroT1:"Un site royal",heroT2:"pour votre entreprise",
+heroP:"Sites 3D cinématographiques avec animations pour restaurants, salons, cafés et marques — le client tombe amoureux au premier regard, les commandes arrivent sur votre WhatsApp.",
+ctaPrice:"Voir les prix",ctaTalk:"Parler au patron",
+catSmall:"Categories",catTitle:"Trouvez votre entreprise",catP:"Recherchez une catégorie — chaque entreprise a son design, menu, galerie et commande en ligne.",
+catPh:"Rechercher… ex. restaurant, salon, cafe",catNone:"Rien trouvé — essayez un autre mot, ou demandez au patron.",
+pkgSmall:"Packages",pkgTitle:"Forfaits et prix",pkgP:"Entrez un code promo et les prix baissent instantanément.",
+basic:"Basic",premium:"Premium",ultra:"Ultra Premium",popular:"Le plus populaire",order:"Commander",
+b1:"Design premium de la page d'accueil",b2:"Section menu / services",b3:"Bouton commande WhatsApp",b4:"Adapté mobile",
+p1:"Animation 3D",p2:"Galerie + formulaire de réservation",p3:"Bengali + English",p4:"Google Map + avis",p5:"Aperçu gratuit d'abord",
+u1:"3D cinématographique + guide vocal",u2:"Toutes les langues (বাংলা, English, हिन्दी, اردو…)",u3:"Section paiement en ligne",u4:"Système de codes promo",u5:"Le design le plus luxueux",
+promoTitle:"Code promo",promoP:"Un code promo ne peut être utilisé qu'une seule fois. Entrez le code et appuyez sur Apply — le prix réduit s'affiche ci-dessus.",promoApply:"Appliquer",
+promoOk:"✅ Promo appliqué — {d}% de réduction ! (usage unique)",promoBad:"❌ Ce code n'est pas correct. Réessayez.",promoUsed:"⚠️ Ce code a déjà été utilisé — il ne fonctionne qu'une fois.",
+saveTxt:"Vous économisez ৳{a}",
+paySmall:"Payment",payTitle:"Tous les moyens de paiement",payP:"Payez depuis le Bangladesh, l'Inde, le Pakistan et partout dans le monde.",
+payBk:"Payer avec bKash",payNg:"Payer avec Nagad",payRk:"Payer avec Rocket",payUpi:"Paiement UPI depuis l'Inde",
+payPk:"Payer en roupies pakistanaises",payDb:"Virement Dutch-Bangla Bank",payBankT:"Bank Transfer",payBank:"Virement depuis toute banque",
+payCardT:"Cards",payCard:"Cartes de débit / crédit",
+shotT:"Envoyez une capture après le paiement",shotP:"Quel que soit le moyen — bKash / Nagad / Rocket / UPI / banque — veuillez envoyer la capture du paiement sur WhatsApp. Le travail commence dès réception.",
+conSmall:"Contact",conTitle:"Deux façons de nous contacter",conP:"Un problème ou une question — choisissez une option.",
+bossT:"Contacter le patron",bossP:"Parlez directement au patron — sur WhatsApp ou par email.",
+voiceT:"Envoyer un message vocal",voiceP:"Vous ne voulez pas écrire ? Enregistrez votre voix, écoutez-la, puis envoyez-la sur WhatsApp.",
+recStart:"● Commencer l'enregistrement",recStop:"■ Arrêter l'enregistrement",voiceSend:"Envoyer sur WhatsApp",
+recDone:"✅ Enregistré — écoutez-le, puis envoyez-le sur WhatsApp.",recNo:"L'enregistrement n'est pas disponible dans ce navigateur — envoyez la note vocale directement sur WhatsApp.",
+foot:"© 2026 Nexora Studio · Tous droits réservés"}
+};
+const RTL = {ur:1, ps:1, ar:1};
+let LANG = "bn";
+const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+
+function setLang(code){
+  LANG = I18N[code] ? code : "bn";
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = RTL[LANG] ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById("langSel").value = LANG;
+  try{ localStorage.setItem("nexora-lang", LANG); }catch(e){}
+  renderCats(document.getElementById("catSearch").value);
+  refreshPrices();
+}
+document.getElementById("langSel").addEventListener("change", e=>setLang(e.target.value));
+
+/* ================= categories ================= */
+const CATS = [
+ {ic:"🍽️", keys:"restaurant food dining রেস্টুরেন্ট খাবার বিরিয়ানি", bn:["রেস্টুরেন্ট","মেনু, টেবিল বুকিং, অনলাইন অর্ডার"], en:["Restaurant","Menu, table booking, online orders"]},
+ {ic:"☕", keys:"cafe coffee ক্যাফে কফি", bn:["ক্যাফে","কফি মেনু, গ্যালারি, অর্ডার"], en:["Cafe","Coffee menu, gallery, ordering"]},
+ {ic:"💈", keys:"salon barber hair স্যালন চুল বারবার", bn:["স্যালন / বারবার","সার্ভিস, দাম, অ্যাপয়েন্টমেন্ট"], en:["Salon / Barber","Services, prices, appointments"]},
+ {ic:"💄", keys:"beauty spa makeup বিউটি স্পা মেকআপ", bn:["বিউটি / স্পা","প্যাকেজ, বুকিং, গ্যালারি"], en:["Beauty / Spa","Packages, booking, gallery"]},
+ {ic:"🛍️", keys:"shop ecommerce store দোকান শপ ইকমার্স", bn:["অনলাইন শপ","প্রোডাক্ট, কার্ট, অর্ডার"], en:["Online Shop","Products, cart, orders"]},
+ {ic:"🏠", keys:"real estate property বাড়ি ফ্ল্যাট প্রপার্টি", bn:["রিয়েল এস্টেট","ফ্ল্যাট/বাড়ির লিস্টিং, ট্যুর বুকিং"], en:["Real Estate","Flat/house listings, tour booking"]},
+ {ic:"🏥", keys:"clinic doctor hospital ক্লিনিক ডাক্তার হাসপাতাল", bn:["ক্লিনিক / ডাক্তার","অ্যাপয়েন্টমেন্ট, সার্ভিস, টিম"], en:["Clinic / Doctor","Appointments, services, team"]},
+ {ic:"🎓", keys:"education school coaching শিক্ষা স্কুল কোচিং", bn:["শিক্ষা / কোচিং","কোর্স, ভর্তি, ফলাফল"], en:["Education / Coaching","Courses, admission, results"]},
+ {ic:"🏨", keys:"hotel resort হোটেল রিসোর্ট", bn:["হোটেল / রিসোর্ট","রুম, বুকিং, গ্যালারি"], en:["Hotel / Resort","Rooms, booking, gallery"]},
+ {ic:"👗", keys:"fashion boutique clothing ফ্যাশন বুটিক পোশাক", bn:["ফ্যাশন / বুটিক","কালেকশন, সাইজ, অর্ডার"], en:["Fashion / Boutique","Collection, sizes, orders"]},
+ {ic:"🏋️", keys:"gym fitness জিম ফিটনেস", bn:["জিম / ফিটনেস","মেম্বারশিপ, ট্রেইনার, শিডিউল"], en:["Gym / Fitness","Membership, trainers, schedule"]},
+ {ic:"📸", keys:"portfolio photography photographer পোর্টফোলিও ফটোগ্রাফি", bn:["পোর্টফোলিও","কাজের গ্যালারি, বুকিং"], en:["Portfolio","Work gallery, booking"]}
+];
+function renderCats(q){
+  q = (q||"").trim().toLowerCase();
+  const grid = document.getElementById("catGrid"); grid.innerHTML = "";
+  let shown = 0;
+  CATS.forEach(c=>{
+    const name = (LANG==="bn" ? c.bn : c.en);
+    const hay = (c.keys+" "+c.bn.join(" ")+" "+c.en.join(" ")).toLowerCase();
+    if(q && !hay.includes(q)) return;
+    shown++;
+    const d = document.createElement("div"); d.className="cat";
+    d.innerHTML = '<div class="ic">'+c.ic+'</div><h3></h3><p></p>';
+    d.querySelector("h3").textContent = name[0];
+    d.querySelector("p").textContent = name[1];
+    d.onclick = ()=>{ document.getElementById("contact").scrollIntoView({behavior:"smooth"}); };
+    grid.appendChild(d);
+  });
+  document.getElementById("noCat").style.display = shown ? "none" : "block";
+}
+document.getElementById("catSearch").addEventListener("input", e=>renderCats(e.target.value));
+
+/* ================= promo + prices ================= */
+let appliedDiscount = 0;
+const fmt = n => Math.round(n).toLocaleString("en-IN");
+function refreshPrices(){
+  document.querySelectorAll("[data-price]").forEach(el=>{
+    const base = +el.dataset.price;
+    el.textContent = fmt(base * (1 - appliedDiscount/100));
+  });
+  document.querySelectorAll("[data-old]").forEach(el=>{
+    el.textContent = appliedDiscount ? "৳" + fmt(+el.dataset.old) : "";
+  });
+  document.querySelectorAll("[data-save]").forEach(el=>{
+    const base = +el.dataset.save;
+    el.textContent = appliedDiscount ? t("saveTxt").replace("{a}", fmt(base*appliedDiscount/100)) : "";
+  });
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 3400);
+}
+document.getElementById("promoBtn").addEventListener("click", ()=>{
+  const code = document.getElementById("promoInput").value.trim().toUpperCase();
+  const msg = document.getElementById("promoMsg");
+  const cfg = PROMO_CONFIG[code];
+  if(!cfg || !cfg.active){
+    msg.className = "bad"; msg.textContent = t("promoBad"); return;
   }
-  renderMenu("starter");
+  let used = [];
+  try{ used = JSON.parse(localStorage.getItem("nexora-promo-used")||"[]"); }catch(e){}
+  if(cfg.oneTimeUse && used.includes(code)){
+    msg.className = "bad"; msg.textContent = t("promoUsed"); return;
+  }
+  appliedDiscount = cfg.discountPercent;
+  if(cfg.oneTimeUse){
+    used.push(code);
+    try{ localStorage.setItem("nexora-promo-used", JSON.stringify(used)); }catch(e){}
+  }
+  refreshPrices();
+  msg.className = "ok";
+  msg.textContent = t("promoOk").replace("{d}", cfg.discountPercent);
+  toast(msg.textContent);
+  document.getElementById("packages").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("promoInput").addEventListener("keydown", e=>{
+  if(e.key==="Enter") document.getElementById("promoBtn").click();
+});
 
-  document.querySelectorAll(".tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderMenu(btn.dataset.cat);
+/* ================= voice record (UI) ================= */
+let recorder=null, chunks=[], recording=false;
+const recBtn=document.getElementById("recBtn"), voiceMsg=document.getElementById("voiceMsg"), voiceAudio=document.getElementById("voiceAudio");
+recBtn.addEventListener("click", async ()=>{
+  if(recording && recorder){ recorder.stop(); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[]; recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e=>chunks.push(e.data);
+    recorder.onstop = ()=>{
+      recording=false; recBtn.classList.remove("recording"); recBtn.textContent=t("recStart");
+      stream.getTracks().forEach(tr=>tr.stop());
+      const blob = new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+      voiceAudio.src = URL.createObjectURL(blob); voiceAudio.style.display="block";
+      voiceMsg.textContent = t("recDone");
+    };
+    recorder.start(); recording=true;
+    recBtn.classList.add("recording"); recBtn.textContent=t("recStop");
+  }catch(e){
+    voiceMsg.textContent = t("recNo");
+  }
+});
+
+/* ================= gold dust motion ================= */
+(function(){
+  const cv=document.getElementById("dust"), ctx=cv.getContext("2d");
+  let W,H,parts=[];
+  function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  size(); addEventListener("resize",size);
+  for(let i=0;i<90;i++) parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.4,s:Math.random()*.00045+.00012,ph:Math.random()*6.28});
+  (function loop(ts){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p=>{
+      p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+      const x=(p.x+Math.sin(ts/1600+p.ph)*.008)*W, y=p.y*H;
+      const a=.25+.55*Math.abs(Math.sin(ts/900+p.ph));
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,6.29);
+      ctx.fillStyle="rgba(232,207,122,"+a+")"; ctx.fill();
     });
-  });
+    requestAnimationFrame(loop);
+  })(0);
+})();
 
-  document.getElementById("resForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const toast = document.getElementById("toast");
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 3000);
-    e.target.reset();
-  });
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* init: one language open at a time (saved choice, default বাংলা) */
+let saved="bn";
+try{ saved = localStorage.getItem("nexora-lang") || "bn"; }catch(e){}
+setLang(saved);
 </script>
 </body>
 </html>

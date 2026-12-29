@@ -4489,5 +4489,24 @@ Region: ${xe.region}`;return T.jsx(fx,{open:e,onClose:t,label:"Free custom previ
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  
+<!-- Nexora extra: languages, payments, promo, contact (original design untouched) -->
+<section id="nexora-extra" style="background:#070605;color:#f5ead2;padding:64px 6%;font-family:Georgia,serif;border-top:1px solid rgba(201,162,39,.35)">
+ <h2 style="color:#c9a227;font-weight:400">ভাষা / Language / भाषा / زبان / Язык / Idioma</h2>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
+  <button onclick="nxLang('bn')">বাংলা</button><button onclick="nxLang('en')">English</button><button onclick="nxLang('hi')">हिन्दी</button><button onclick="nxLang('ur')">اردو</button><button onclick="nxLang('ru')">Русский</button><button onclick="nxLang('es')">Español</button>
+ </div>
+ <p id="nx-text">আপনার ব্যবসার জন্য ultra premium website — এখনই যোগাযোগ করুন।</p>
+ <h3 style="color:#c9a227;font-weight:400;margin-top:36px">Payment / পেমেন্ট</h3>
+ <p>bKash · Nagad · Rocket · UPI (India) · Pakistan (PKR) · Dutch-Bangla Bank · Bank Transfer · Card</p>
+ <p>পেমেন্টের পর screenshot WhatsApp-এ পাঠান / After payment, please send the screenshot on WhatsApp.</p>
+ <p style="color:#e8cf7a;font-size:1.2rem">Promo Code: <b>S123456</b> — 60% OFF (one-time)</p>
+ <h3 style="color:#c9a227;font-weight:400;margin-top:36px">Boss Contact / বসের সাথে যোগাযোগ</h3>
+ <p><a style="color:#e8cf7a" href="https://wa.me/8801864347422">WhatsApp: 01864-347422</a> · <a style="color:#e8cf7a" href="mailto:foyezsiam303@gmail.com">foyezsiam303@gmail.com</a></p>
+ <p>Voice option: WhatsApp-এ voice note পাঠান / Send a voice note on WhatsApp.</p>
+ <script>
+ function nxLang(l){var t={bn:'আপনার ব্যবসার জন্য ultra premium website — এখনই যোগাযোগ করুন।',en:'Ultra premium website for your business — contact us now.',hi:'आपके व्यवसाय के लिए ultra premium website — अभी संपर्क करें।',ur:'آپ کے کاروبار کے لیے ultra premium website — ابھی رابطہ کریں۔',ru:'Ultra premium website для вашего бизнеса — свяжитесь сейчас.',es:'Sitio web ultra premium para su negocio — contáctenos ahora.'};document.getElementById('nx-text').textContent=t[l]||t.en;}
+ </script>
+</section>
+</body>
 </html>

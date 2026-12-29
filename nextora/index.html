@@ -1,217 +1,395 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nextora Studio</title>
+<title>NEXORA STUDIO | Luxury 3D Websites</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Sans:wght@400;500;700&family=Noto+Serif+Bengali:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
+:root{--v:#020204;--s:#0D1622;--g:#D4AF37;--l:#F3E5AB;--r:#8B1E24;--i:#F5F3EF;--m:#9E9BA3;--line:rgba(212,175,55,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#05030f;color:#eef;font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
-#space{position:fixed;inset:0;z-index:-2}
-.floor{position:fixed;left:-50%;width:200%;bottom:0;height:45vh;z-index:-1;opacity:.25;background:linear-gradient(#7c5cff 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#7c5cff 1px,transparent 1px) 0 0/60px 60px;transform:perspective(400px) rotateX(65deg);transform-origin:bottom;animation:floor 3s linear infinite}
-@keyframes floor{to{background-position:0 60px,0 0}}
-nav{position:fixed;top:14px;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-radius:60px;background:#ffffff0b;backdrop-filter:blur(16px);border:1px solid #ffffff1c;z-index:10;font-weight:800;letter-spacing:2px}
-nav a{color:#cfd;text-decoration:none;margin-left:22px;font-size:14px;letter-spacing:0}
-section{min-height:100vh;padding:120px 6% 60px}
-.hero{display:flex;flex-direction:column;justify-content:center;max-width:820px}
-h1{font-size:clamp(42px,8vw,92px);line-height:1.02;font-weight:900}
-h2{font-size:clamp(30px,5vw,52px);text-align:center;margin-bottom:40px}
-.shine{background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:300%}}
-.btn{display:inline-block;border:0;border-radius:40px;padding:14px 30px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 0 30px #7c3aed80;transition:.3s;font-size:15px}
-.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 0 50px #06b6d4}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px;max-width:1100px;margin:auto}
-.card{padding:34px;border-radius:28px;background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff22;backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .15s,box-shadow .3s}
-.card:hover{box-shadow:0 30px 70px #7c3aed66}
-.card>*{transform:translateZ(35px)}
-.ultra{border-color:#f5c451;box-shadow:0 0 45px #f5c45140}
-.price{font-size:38px;font-weight:900;margin:10px 0}
-ul{list-style:none;margin:16px 0 24px}li::before{content:"✦ ";color:#22d3ee}
-.box{max-width:620px;margin:auto;padding:30px;border-radius:28px;background:#0d0a22e6;border:1px solid #ffffff22}
-input,select{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #ffffff2a;background:#15112e;color:#fff;font-size:15px}
-.row{display:flex;gap:8px;align-items:center}
-.pays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.pays button{padding:12px 4px;border-radius:12px;background:#15112e;color:#fff;border:2px solid transparent;cursor:pointer;font-weight:700}
-.pays button.sel{border-color:#22d3ee;box-shadow:0 0 18px #22d3ee88}
-#total{font-size:26px;font-weight:800;margin:10px 0}
-#gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2a1466,#05030f 70%);transition:opacity .8s,transform .8s;perspective:900px}
-#gate.bye{opacity:0;transform:scale(1.3);pointer-events:none;visibility:hidden;transition:.8s}
-.gbox{width:min(390px,90vw);padding:40px 28px;text-align:center;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff2a;box-shadow:0 0 80px #7c3aed66;animation:rise 1s both}
-@keyframes rise{from{opacity:0;transform:rotateX(35deg) translateY(80px)}}
-.cube{width:74px;height:74px;margin:0 auto 40px;position:relative;transform-style:preserve-3d;animation:roll 7s linear infinite}
-.cube b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;border:1px solid #22d3ee;background:#7c3aed55;box-shadow:inset 0 0 22px #22d3ee}
-@keyframes roll{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
-#bot{position:fixed;right:18px;bottom:18px;z-index:20}
-#orb{width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;margin-left:auto;display:flex;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 30% 25%,#fff,#22d3ee 25%,#7c3aed 65%,#1e0b4b);box-shadow:0 0 35px #7c3aed;animation:float 3s ease-in-out infinite}
-#orb i{width:9px;height:14px;border-radius:9px;background:#fff}
-@keyframes float{50%{transform:translateY(-10px)}}
-#panel{width:min(310px,85vw);background:#100c28f2;border:1px solid #7c5cff77;border-radius:22px;padding:18px;margin-bottom:14px}
-#panel[hidden]{display:none}
-#panel button,#panel a{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid #ffffff25;background:#ffffff0c;color:#fff;cursor:pointer;text-decoration:none;font-size:14px}
-#cur,#ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:99}
-#cur{width:8px;height:8px;margin:-4px;background:#fff;box-shadow:0 0 14px 4px #22d3ee}
-#ring{width:46px;height:46px;margin:-23px;border:2px dashed #a78bfa}
-#trail{position:fixed;inset:0;pointer-events:none;z-index:98}
+body{background:var(--v);color:var(--i);font:16px/1.7 'DM Sans','Hind Siliguri',sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond','Noto Serif Bengali',serif;line-height:1.25}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:var(--i)}
+#gl{position:fixed;inset:0;z-index:-1}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;box-shadow:inset 0 0 180px #000}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--l));z-index:90}
+#pre{position:fixed;inset:0;z-index:100;background:var(--v);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.1s cubic-bezier(.8,0,.2,1),visibility 0s 1.1s}
+#pre.done{transform:translateY(-100%);visibility:hidden}
+#pre svg{width:min(560px,85vw)}
+#pre text{font:700 80px 'Cormorant Garamond',serif;letter-spacing:12px;fill:transparent;stroke:var(--g);stroke-width:1;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 2.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0;fill:var(--l)}}
+nav{position:fixed;top:14px;left:3%;right:3%;z-index:40;display:flex;align-items:center;gap:18px;padding:10px 18px;border:1px solid var(--line);border-radius:60px;background:rgba(13,22,34,.55);backdrop-filter:blur(22px)}
+.logo{margin-right:auto;font:700 20px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--l)}
+.links{display:flex;gap:18px;font-size:14px;color:var(--m)}
+.pill{border:1px solid var(--line);background:none;border-radius:30px;padding:5px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
+.pill.on{box-shadow:0 0 18px #d4af3788;color:var(--l)}
+.btn{position:relative;overflow:hidden;display:inline-block;border:0;border-radius:40px;padding:13px 28px;cursor:pointer;font-weight:700;color:#120d02;background:linear-gradient(120deg,#9c7a1c,var(--l),var(--g),#9c7a1c);background-size:250%;animation:gold 5s linear infinite;transition:transform .25s,box-shadow .3s}
+@keyframes gold{to{background-position:250%}}
+.btn:hover{box-shadow:0 0 36px #d4af3799}
+.btn.ghost{background:none;animation:none;color:var(--l);border:1px solid var(--g)}
+section{padding:110px 6% 60px;max-width:1300px;margin:auto}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:clamp(44px,7.5vw,104px);max-width:950px;animation:up 1.2s 2.8s both}
+h1 em{display:block;font-style:normal;background:linear-gradient(100deg,var(--g),#fff6cf,var(--g));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 6s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(60px);filter:blur(12px)}}
+h2{font-size:clamp(32px,5vw,58px);text-align:center;margin-bottom:45px;color:var(--l)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:#0d162288;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 24s linear infinite;font:600 26px 'Cormorant Garamond','Noto Serif Bengali',serif;color:var(--g)}
+.marquee span{margin-right:50px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px}
+.card{position:relative;padding:34px;border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(22px);background:radial-gradient(360px circle at var(--x,50%) var(--y,-40%),rgba(243,229,171,.16),transparent 60%),linear-gradient(160deg,rgba(24,37,54,.75),rgba(2,2,4,.75));transition:transform .2s,box-shadow .4s,opacity .8s,translate .8s}
+.card:hover{box-shadow:0 35px 80px #000,0 0 30px #d4af3733}
+.card.hot{border-color:var(--g)}
+.tag{position:absolute;top:-14px;right:22px;background:var(--r);padding:2px 14px;border-radius:20px;font-size:13px}
+.art{height:150px;border-radius:16px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:66px;background:radial-gradient(circle at 50% 110%,#d4af3766,#0D1622 65%);border:1px solid var(--line)}
+.price{font:700 46px 'Cormorant Garamond',serif;color:var(--l)}
+del{color:var(--m);font-size:18px;display:block;min-height:30px}
+ul{list-style:none;margin:14px 0 24px}li::before{content:"◆ ";color:var(--g);font-size:10px}
+.hide{opacity:0;translate:0 60px}
+details{max-width:780px;margin:0 auto 14px;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:#0d1622aa}
+summary{cursor:pointer;font-weight:600}
+.box{max-width:640px;margin:auto}
+input,textarea,select{width:100%;margin:7px 0;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0a111c}
+footer{text-align:center;padding:50px 20px 140px;border-top:1px solid var(--line);color:var(--m)}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:#000b;backdrop-filter:blur(10px)}
+.modal.open{display:flex}
+.modal .card{width:min(440px,100%);max-height:90vh;overflow:auto;text-align:center;animation:up .5s both}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:65;overflow:auto;padding:28px 24px 130px;background:#070b12f5;border-left:1px solid var(--g);transform:translateX(105%);visibility:hidden;transition:.6s cubic-bezier(.7,0,.2,1)}
+#drawer.open{transform:none;visibility:visible}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{border:1px solid var(--c);background:none;border-radius:12px;padding:9px 13px;cursor:pointer;font-weight:700}
+.tabs button.sel{background:var(--c)}
+#wa{position:fixed;left:18px;bottom:18px;z-index:75;background:#128c4a;padding:13px 19px;border-radius:40px;font-weight:700}
+#jbtn{position:fixed;right:18px;bottom:18px;z-index:85;width:82px;height:82px;border-radius:50%;border:2px solid var(--l);cursor:pointer;font:700 11px 'DM Sans';background:radial-gradient(circle at 32% 28%,#fff6cf,var(--g) 30%,#3a2a05 70%,#020204);box-shadow:0 0 30px #d4af37aa;animation:breathe 3s ease-in-out infinite}
+#jbtn.talk{animation:breathe .5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.09);box-shadow:0 0 60px #d4af37}}
+#jp{position:fixed;right:18px;bottom:112px;z-index:85;width:min(350px,calc(100vw - 36px));padding:18px;border-radius:22px;border:1px solid var(--g);background:#0a111cf7;display:none}
+#jp.open{display:block}
+#jsay{min-height:52px;margin:8px 0;color:var(--l)}
+.eq{display:inline-flex;gap:3px;height:18px;align-items:flex-end;margin-left:10px}
+.eq i{width:3px;height:4px;background:var(--g)}
+.talk~#jp .eq i{animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2n){animation-delay:.2s!important}.eq i:nth-child(3n){animation-delay:.35s!important}
+@keyframes eq{to{height:18px}}
+#toast{position:fixed;top:90px;left:50%;translate:-50% 0;z-index:110;padding:11px 22px;border-radius:30px;background:var(--s);border:1px solid var(--g);opacity:0;pointer-events:none;transition:.4s}
+#toast.on{opacity:1}
+#cd,#cr,#jc{position:fixed;left:0;top:0;pointer-events:none;z-index:120}
+#cd{width:7px;height:7px;margin:-3px;border-radius:50%;background:var(--l)}
+#cr{width:40px;height:40px;margin:-20px;border-radius:50%;border:1px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;transition:width .2s,height .2s,margin .2s,background .2s}
+#cr.big{width:70px;height:70px;margin:-35px;background:#d4af3733}
+#jc{display:none;font-size:30px;color:#4EA8DE;filter:drop-shadow(0 0 10px var(--g));line-height:1}
+#jc b{display:block;font-size:10px;background:var(--g);color:#000;border-radius:8px;padding:1px 7px;margin-left:14px}
+.halo{outline:2px solid var(--l)!important;box-shadow:0 0 0 8px #d4af3744,0 0 45px var(--g)!important}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--l);box-shadow:0 0 10px var(--g);z-index:115;pointer-events:none}
 @media(hover:hover) and (pointer:fine){*{cursor:none!important}}
-@media(hover:none),(pointer:coarse){#cur,#ring,#trail{display:none}}
-@media(max-width:600px){nav div{display:none}.pays{grid-template-columns:1fr 1fr}}
+@media(hover:none),(pointer:coarse){#cd,#cr{display:none}}
+@media(max-width:820px){.links,nav .btn{display:none}nav{gap:8px}.logo{font-size:16px;letter-spacing:2px}}
 </style>
 </head>
 <body>
-<canvas id="space"></canvas><div class="floor"></div>
-<canvas id="trail"></canvas><div id="ring"></div><div id="cur"></div>
+<div id="pre"><svg viewBox="0 0 560 110"><text x="280" y="85" text-anchor="middle">NEXORA</text></svg><p class="serif" data-t="স্টুডিও সাজানো হচ্ছে|Preparing the studio"></p><h3 id="pct">0%</h3></div>
+<canvas id="gl"></canvas><div id="bar"></div><div id="toast"></div>
+<div id="cd"></div><div id="cr"></div><div id="jc">➤<b>JARVIS</b></div>
 
-<div id="gate"><form class="gbox" id="login">
- <div class="cube"><b style="transform:translateZ(37px)">N</b><b style="transform:rotateY(90deg) translateZ(37px)">S</b><b style="transform:rotateY(180deg) translateZ(37px)">N</b><b style="transform:rotateY(-90deg) translateZ(37px)">S</b></div>
- <h3>Welcome to <span class="shine">Nextora Studio</span></h3>
- <input id="mail" type="email" placeholder="Your Gmail address" required>
- <input id="pw" type="password" placeholder="Demo access code" required>
- <p id="err">Do not enter your Gmail password.</p>
- <button class="btn">Enter Studio</button>
-</form></div>
+<nav>
+ <a class="logo" href="#hero">◈ NEXORA</a>
+ <div class="links"><a href="#work" data-t="সার্ভিস|Services"></a><a href="#process" data-t="প্রক্রিয়া|Process"></a><a href="#pricing" data-t="প্যাকেজ|Pricing"></a><a href="#faq" data-t="প্রশ্নোত্তর|FAQ"></a></div>
+ <button class="pill" id="pill"></button>
+ <button class="pill lang" id="lang">বাংলা | EN</button>
+ <a class="btn" href="#contact" data-t="ফ্রি প্রিভিউ|Free Preview"></a>
+</nav>
 
-<nav>⬢ NEXTORA STUDIO<div><a href="#packages">Packages</a><a href="#checkout">Order</a><a class="wa">WhatsApp</a></div></nav>
-
-<section class="hero">
- <p>✦ WELCOME TO NEXTORA STUDIO</p>
- <h1>We build websites<br><span class="shine">from the future.</span></h1>
- <p style="margin:20px 0 30px;max-width:520px">3D experiences, cinematic motion and premium design.</p>
- <div><a class="btn" href="#packages">Explore Packages</a></div>
+<section id="hero">
+ <p style="color:var(--g);letter-spacing:3px" data-t="নেক্সোরা স্টুডিও-তে স্বাগতম|WELCOME TO NEXORA STUDIO"></p>
+ <h1><span data-t="আপনার ব্যবসার জন্য|Your business deserves"></span><em data-t="রাজকীয় ওয়েবসাইট|a royal website"></em></h1>
+ <p style="max-width:540px;margin:20px 0 32px;color:var(--m)" data-t="অর্ডারের আগে ফ্রি হোমপেজ প্রিভিউ। আগে দেখুন, তারপর টাকা দিন।|Free Homepage Preview before you pay. See it first."></p>
+ <p><a class="btn" href="#contact" data-t="ফ্রি প্রিভিউ নিন|Get Free Preview" data-c="APPLY"></a> <a class="btn ghost" href="#pricing" data-t="প্যাকেজ দেখুন|View Pricing" data-c="VIEW"></a></p>
 </section>
 
-<section id="packages">
- <h2>Choose your <span class="shine">universe</span></h2>
- <div class="cards" id="cards"></div>
-</section>
+<div class="marquee"><div id="mq"></div></div>
+<section id="work"><h2 data-t="আমরা যাদের সাজাই|Who we craft for"></h2><div class="grid" id="cats"></div></section>
+<section id="process"><h2 data-t="চার ধাপে আপনার সাইট|Four steps to launch"></h2><div class="grid" id="steps"></div></section>
+<section id="pricing"><h2 data-t="আপনার প্যাকেজ বেছে নিন|Choose your package"></h2><div class="grid" id="plans"></div></section>
+<section id="faq"><h2 data-t="সাধারণ প্রশ্ন|Questions"></h2><div id="faqs"></div></section>
 
-<section id="checkout">
- <h2>Secure your <span class="shine">order</span></h2>
- <form class="box" id="form">
-  <input id="name" placeholder="Your name" required>
-  <input id="phone" placeholder="Your phone number" required>
-  <select id="pack"></select>
-  <div class="row"><input id="code" placeholder="Discount code"><button type="button" class="btn" id="apply">Apply</button></div>
-  <p id="msg"></p>
-  <div class="pays" id="pays"></div>
-  <p id="info"></p>
-  <input id="trx" placeholder="Transaction ID (after payment)">
-  <div id="total"></div>
-  <button class="btn" style="width:100%">Confirm on WhatsApp</button>
+<section id="contact"><h2 data-t="ফ্রি হোমপেজ প্রিভিউ নিন|Request a free preview"></h2>
+ <form class="card box" id="cform">
+  <input id="fname" data-p="আপনার নাম|Your name" required>
+  <input id="fphone" data-p="ফোন নম্বর|Phone number" required>
+  <input id="fbiz" data-p="ব্যবসার নাম ও ধরন|Business name and type">
+  <textarea id="fmsg" rows="4" data-p="আপনি কী চান?|What do you need?"></textarea>
+  <button class="btn" style="width:100%" data-t="অনুরোধ তৈরি করুন|Create request"></button>
  </form>
- <p style="text-align:center;margin-top:40px">📧 hello@nextorastudio.example · 📞 01XXX-XXXXXX</p>
 </section>
 
-<div id="bot">
- <div id="panel" hidden>
-  <b>🤖 Nova · Assistant</b>
-  <p id="say">Welcome to Nextora Studio!</p>
-  <button data-a="pack">Show me the packages</button>
-  <button data-a="best">Which one is best?</button>
-  <button data-a="pay">How can I pay?</button>
-  <button data-a="off">Any discount?</button>
-  <a class="wa">💬 Talk on WhatsApp</a>
- </div>
- <button id="orb" aria-label="Assistant"><i></i><i></i></button>
+<footer><h3 class="serif" style="color:var(--l)">◈ NEXORA STUDIO</h3><p data-t="প্রতিষ্ঠাতা: ফয়েজ সিয়াম|Founder: Foyez Siam"></p><p><a id="fmail"></a> · 01864347422</p><p>bKash · Nagad · Rocket · SSLCommerz · Bank Transfer</p></footer>
+
+<div class="modal open" id="promo"><div class="card">
+ <h3 class="serif" data-t="আপনার কি প্রোমো কোড আছে?|Have a promo code?"></h3>
+ <input id="code" data-p="কোড লিখুন|Enter code">
+ <button class="btn" id="apply" data-t="প্রয়োগ করুন|Apply" data-c="APPLY"></button>
+ <button class="pill" id="remove" data-t="কোড সরান|Remove code"></button>
+ <p style="margin-top:16px"><button class="btn ghost" id="skip" data-t="স্কিপ করে প্রবেশ করুন|Skip & Enter Studio"></button></p>
+</div></div>
+<div class="modal" id="info"><div class="card"><div id="infobody"></div><p style="margin-top:18px"><button class="btn ghost" id="close" data-t="বন্ধ করুন|Close"></button></p></div></div>
+
+<aside id="drawer">
+ <button class="pill" id="dclose">✕</button>
+ <h2 data-t="অর্ডার|Checkout" style="margin:10px 0"></h2>
+ <select id="plan"></select>
+ <div id="sum"></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="how"></div>
+ <form id="oform">
+  <input id="oname" data-p="আপনার নাম|Your name" required>
+  <input id="sender" data-p="যে নম্বর থেকে টাকা পাঠিয়েছেন|Sender number">
+  <input id="trx" data-p="TrxID|TrxID">
+  <button class="btn" id="osend" style="width:100%" data-t="রসিদ তৈরি করুন|Generate receipt"></button>
+ </form>
+</aside>
+
+<a id="wa" target="_blank" data-c="ORDER">WhatsApp</a>
+<button id="jbtn" data-c="PLAY">JARVIS<br>• AI</button>
+<div id="jp">
+ <b>JARVIS</b><span class="eq"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+ <button class="pill lang" style="float:right">বাংলা | EN</button>
+ <p id="jsay"></p>
+ <button class="pill" id="play">▶ / ❚❚</button>
+ <button class="pill" id="mic" data-t="🎤 ভয়েস কন্ট্রোল|🎤 Voice control"></button>
+ <form id="jform"><input id="jin" data-p="কমান্ড লিখুন: প্রাইস দেখাও|Type a command: show pricing"></form>
 </div>
 
 <script>
-/* ===== EDIT HERE ===== */
-const WHATSAPP="8801000000000";
-const PAY_NUMBER="01XXX-XXXXXX";
-const ACCESS="nextora2026";
-const CODES=["NXT30-A7K9","NXT30-B3M5","NXT30-C8P2","NXT30-D4R7","NXT30-E6T1","NXT30-F9V3","NXT30-G2W8","NXT30-H5X4","NXT30-J7Y6","NXT30-K1Z9","NXT30-L8Q2","NXT30-M4S5"];
-const PACKS=[
- {n:"Basic",p:9999,f:["1–3 page website","Mobile friendly","WhatsApp button","7 days support"]},
- {n:"Premium",p:24999,f:["Up to 7 pages","Motion animations","Payment options","30 days support"]},
- {n:"Ultra Premium",p:49999,f:["Full 3D experience","Custom cursor","AI-style assistant","90 days support"]}
+const EMAIL="foyezsiam303@gmail.com", PHONE="01864347422", WA="https://wa.me/8801864347422";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang="bn", promo=null, codes=[], method="bKash";
+const T=s=>s.split("|")[lang=="bn"?0:1];
+const taka=n=>"৳"+Math.round(n).toLocaleString("en-US");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const PLANS=[
+ {n:"Basic|Basic",p:15000,f:["ওয়ান পেজ প্রিমিয়াম সাইট|Premium one-page site","মোবাইল ফ্রেন্ডলি|Mobile friendly","হোয়াটসঅ্যাপ অর্ডার বাটন|WhatsApp order button","বাংলা ও ইংরেজি|Bangla and English"]},
+ {n:"Premium|Premium",p:35000,hot:1,f:["৫ থেকে ৭ পেজ|5 to 7 pages","সিনেমাটিক মোশন|Cinematic motion","বিকাশ, নগদ, রকেট চেকআউট|bKash, Nagad, Rocket checkout","প্রোমো সিস্টেম|Promo system"]},
+ {n:"Ultra-Premium|Ultra-Premium",p:65000,f:["লাইভ থ্রিডি অভিজ্ঞতা|Live 3D experience","ভয়েস অ্যাসিস্ট্যান্ট|Voice assistant","কাস্টম কার্সর ও অ্যানিমেশন|Custom cursor and animation","অগ্রাধিকার সাপোর্ট|Priority support"]}
 ];
-const $=s=>document.querySelector(s), taka=n=>"৳"+n.toLocaleString("en-US");
-let applied="", method="bKash";
+const CATS=[
+ ["🍽️","রেস্টুরেন্ট ও ক্যাফে|Restaurant & Café","মেনু, টেবিল বুকিং আর অর্ডার, সব এক জায়গায়।|Menu, table booking and orders in one place."],
+ ["💇","সেলুন ও বিউটি লাউঞ্জ|Salon & Beauty Lounge","সার্ভিস তালিকা, গ্যালারি আর অ্যাপয়েন্টমেন্ট।|Services, gallery and appointments."],
+ ["💎","যেকোনো ব্যবসা|Your Choice / Any Business","বুটিক, বেকারি, ফিটনেস, রিয়েল এস্টেট, অটো ডিটেইলিং।|Boutique, bakery, fitness, real estate, auto detailing."]
+];
+const STEPS=[["ফ্রি প্রিভিউ|Free Preview","আগে হোমপেজ দেখুন।|See your homepage first."],["মতামত|Feedback","কী বদলাবে বলুন।|Tell us what to change."],["চূড়ান্ত নির্মাণ|Final Build","পুরো সাইট তৈরি।|We build the full site."],["লঞ্চ|Launch","সাইট লাইভ।|Your site goes live."]];
+const FAQ=[["প্রিভিউ কি সত্যিই ফ্রি?|Is the preview really free?","হ্যাঁ, অর্ডারের আগে ফ্রি হোমপেজ প্রিভিউ।|Yes, a free homepage preview before you pay."],["কীভাবে পেমেন্ট করব?|How do I pay?","বিকাশ, নগদ, রকেট, SSLCommerz বা ব্যাংক ট্রান্সফার।|bKash, Nagad, Rocket, SSLCommerz or bank transfer."],["পেমেন্ট কে যাচাই করে?|Who verifies payment?","মালিক TrxID মিলিয়ে নিশ্চিত করেন।|The owner confirms it by checking your TrxID."]];
 
-function speak(text){$("#say").textContent=text;
- if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";speechSynthesis.speak(u)}}
+const off=p=>promo?p*(100-promo.discountPercent)/100:p;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t.k);t.k=setTimeout(()=>t.classList.remove("on"),2600)}
 
-document.body.style.overflow="hidden";
-$("#login").onsubmit=e=>{
- e.preventDefault();
- if(!$("#mail").value.trim().toLowerCase().endsWith("@gmail.com")){$("#err").textContent="Please use a Gmail address.";return}
- if($("#pw").value!==ACCESS){$("#err").textContent="Wrong access code.";return}
- $("#gate").classList.add("bye");document.body.style.overflow="";
- speak("Welcome to Nextora Studio!");
-};
-
-PACKS.forEach((k,i)=>{
- $("#cards").innerHTML+=`<div class="card ${i==2?'ultra':''}"><h3>${i==2?'👑 ':''}${k.n}</h3><div class="price">${taka(k.p)}</div><ul>${k.f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn" onclick="pick(${i})">Select</button></div>`;
- $("#pack").add(new Option(`${k.n} — ${taka(k.p)}`,i));
-});
-function price(){const p=PACKS[$("#pack").value].p;return applied?Math.round(p*.7):p}
-function total(){$("#total").textContent="Total: "+taka(price())+(applied?" (30% OFF)":"")}
-function pick(i){$("#pack").value=i;total();$("#checkout").scrollIntoView()}
-$("#pack").onchange=total;
-
-["bKash","Nagad","Rocket","Bank Card"].forEach(m=>{
- const b=document.createElement("button");b.type="button";b.textContent=m;
- b.onclick=()=>{method=m;document.querySelectorAll("#pays button").forEach(x=>x.classList.toggle("sel",x==b));
-  $("#info").textContent=m=="Bank Card"?"We will send a secure card payment link on WhatsApp.":`Send Money to ${m}: ${PAY_NUMBER}`};
- $("#pays").append(b);if(m=="bKash")b.click();
-});
-
-function used(c){try{return +localStorage.getItem(c)||0}catch{return 0}}
-$("#apply").onclick=()=>{
- const c=$("#code").value.trim().toUpperCase();
- const ok=CODES.includes(c)&&used(c)<30;
- applied=ok?c:"";
- $("#msg").textContent=ok?`✅ 30% discount applied. ${30-used(c)} uses left.`:"❌ Invalid or fully used code.";
- total();
-};
-$("#form").onsubmit=e=>{
- e.preventDefault();
- if(applied){
-  if(used(applied)>=30){applied="";total();$("#msg").textContent="❌ This code is fully used.";return}
-  try{localStorage.setItem(applied,used(applied)+1)}catch{}
- }
- const text=`New order - Nextora Studio\nName: ${$("#name").value}\nPhone: ${$("#phone").value}\nGmail: ${$("#mail").value}\nPackage: ${PACKS[$("#pack").value].n}\nTotal: ${taka(price())}\nCode: ${applied||"None"}\nPayment: ${method}\nTrxID: ${$("#trx").value||"-"}`;
- window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,"_blank");
-};
-total();
-document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/"+WHATSAPP;a.target="_blank"});
-
-const ANSWERS={pack:"We have Basic, Premium and Ultra Premium. Take a look!",best:"Small business: Basic. Growing brand: Premium. Wow experience: Ultra Premium.",pay:"Pay with bKash, Nagad, Rocket or a bank card.",off:"A valid Nextora code gives you thirty percent off."};
-document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{speak(ANSWERS[b.dataset.a]);if(b.dataset.a=="pack")$("#packages").scrollIntoView()});
-$("#orb").onclick=()=>{const p=$("#panel");p.hidden=!p.hidden;if(!p.hidden)speak("Welcome to Nextora Studio! How can I help you?")};
-
-document.querySelectorAll(".card").forEach(c=>{
- c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*18}deg) rotateX(${-y*18}deg)`};
- c.onmouseleave=()=>c.style.transform="";
-});
-
-const S=$("#space"),s=S.getContext("2d"),T=$("#trail"),t=T.getContext("2d");
-let W,H,mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,sparks=[];
-function size(){W=S.width=T.width=innerWidth;H=S.height=T.height=innerHeight}size();onresize=size;
-const pts=[];
-for(let i=0;i<700;i++){const y=1-i/699*2,r=Math.sqrt(1-y*y),a=i*2.39996;pts.push([Math.cos(a)*r,y,Math.sin(a)*r,0])}
-for(let i=0;i<500;i++){const a=i/500*Math.PI*2,d=1.55+Math.random()*.25;pts.push([Math.cos(a)*d,Math.cos(a)*.35,Math.sin(a)*d,1])}
-addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;$("#cur").style.transform=`translate(${mx}px,${my}px)`;
- sparks.push({x:mx,y:my,vx:Math.random()*2-1,vy:Math.random()*2-1,l:1,h:180+Math.random()*140})});
-function frame(ms){
- const a=ms*.00025+(mx/W-.5),b=(my/H-.5)*.8+.25;
- s.clearRect(0,0,W,H);
- const cx=W>800?W*.72:W/2,cy=H/2,R=Math.min(W,H)*.25;
- pts.forEach(([x,y,z,k])=>{
-  const x1=x*Math.cos(a)-z*Math.sin(a),z1=x*Math.sin(a)+z*Math.cos(a);
-  const y1=y*Math.cos(b)-z1*Math.sin(b),z2=y*Math.sin(b)+z1*Math.cos(b),f=3.5/(3.5+z2);
-  s.fillStyle=`hsla(${k?190:265+y*50},95%,68%,${Math.max(.12,.65-z2*.35)})`;
-  s.beginPath();s.arc(cx+x1*R*f,cy+y1*R*f,1.7*f,0,7);s.fill();
- });
- rx+=(mx-rx)*.15;ry+=(my-ry)*.15;
- $("#ring").style.transform=`translate(${rx}px,${ry}px) rotate(${ms*.15}deg)`;
- t.clearRect(0,0,W,H);
- sparks=sparks.filter(p=>p.l>.03);
- sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.025;t.fillStyle=`hsla(${p.h},100%,65%,${Math.max(0,p.l)})`;t.beginPath();t.arc(p.x,p.y,Math.max(0,p.l*4),0,7);t.fill()});
- requestAnimationFrame(frame);
+function render(){
+ document.documentElement.lang=lang;
+ $$("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+ $$("[data-p]").forEach(e=>e.placeholder=T(e.dataset.p));
+ const mq=["রেস্টুরেন্ট|Restaurants","সেলুন|Salons","থ্রিডি ডিজাইন|3D Design","ফ্রি প্রিভিউ|Free Preview"].map(x=>`<span>◆ ${T(x)}</span>`).join("");
+ $("#mq").innerHTML=mq.repeat(4);
+ $("#cats").innerHTML=CATS.map((c,i)=>`<article class="card" data-c="VIEW"><div class="art">${c[0]}</div><h3>${T(c[1])}</h3><p>${T(c[2])}</p><p><button class="btn ghost" id="cat${i}" onclick="preview(${i})">${T("প্রিভিউ|Preview")}</button></p></article>`).join("");
+ $("#steps").innerHTML=STEPS.map((s,i)=>`<article class="card"><div class="price">0${i+1}</div><h3>${T(s[0])}</h3><p>${T(s[1])}</p></article>`).join("");
+ $("#plans").innerHTML=PLANS.map((p,i)=>`<article class="card ${p.hot?"hot":""}" id="p${i}">${p.hot?`<span class="tag">${T("সবচেয়ে জনপ্রিয়|Most Popular")}</span>`:""}<h3>${T(p.n)}</h3><del>${promo?taka(p.p):""}</del><div class="price" id="pr${i}">${taka(off(p.p))}</div><ul>${p.f.map(f=>`<li>${T(f)}</li>`).join("")}</ul><button class="btn" data-c="ORDER" id="buy${i}" onclick="checkout(${i})">${T("অর্ডার করুন|Order now")}</button></article>`).join("");
+ $("#faqs").innerHTML=FAQ.map(f=>`<details><summary>${T(f[0])}</summary><p>${T(f[1])}</p></details>`).join("");
+ const keep=$("#plan").value||0;
+ $("#plan").innerHTML=PLANS.map((p,i)=>`<option value="${i}">${T(p.n)}</option>`).join("");
+ $("#plan").value=keep;
+ $("#pill").textContent=promo?`✦ ${promo.code} −${promo.discountPercent}%`:T("✦ প্রোমো|✦ Promo");
+ $("#pill").classList.toggle("on",!!promo);
+ $("#jsay").textContent=T("আমি জারভিস। কী করতে পারি, স্যার?|I am Jarvis. How may I help?");
+ cart();
 }
-requestAnimationFrame(frame);
+
+function cart(){
+ const p=PLANS[$("#plan").value].p;
+ $("#sum").innerHTML=`<p>${T("আসল দাম|Original")}: ${taka(p)}<br>${T("ছাড়|Discount")}: ${taka(p-off(p))}</p><div class="price">${taka(off(p))}</div>`;
+ const manual=["bKash","Nagad","Rocket"].includes(method);
+ $("#how").innerHTML=manual?`<p>${method} Send Money / Payment: <b>${PHONE}</b> <button type="button" class="pill" id="copy">${T("কপি|Copy")}</button></p>`:`<p>${T("রসিদ পাঠান। আমরা ইনভয়েস ও পেমেন্টের তথ্য দেব।|Send the receipt. We will share the invoice and payment details.")}</p>`;
+ $("#sender").hidden=$("#trx").hidden=!manual;
+ $("#sender").required=$("#trx").required=manual;
+ if(manual)$("#copy").onclick=()=>navigator.clipboard.writeText(PHONE).then(()=>toast(T("কপি হয়েছে|Copied")),()=>toast(PHONE));
+}
+[["bKash","#E2136E"],["Nagad","#F7941D"],["Rocket","#8C3494"],["SSLCommerz","#1f4e79"],["Bank Transfer","#3b4656"]].forEach(([m,c],i)=>{
+ const b=document.createElement("button");b.type="button";b.textContent=m;b.style.setProperty("--c",c);b.id="m"+i;if(!i)b.className="sel";
+ b.onclick=()=>{method=m;$$("#tabs button").forEach(x=>x.classList.toggle("sel",x==b));cart()};$("#tabs").append(b);
+});
+$("#plan").onchange=cart;
+function checkout(i){$("#plan").value=i;cart();$("#drawer").classList.add("open")}
+$("#dclose").onclick=()=>$("#drawer").classList.remove("open");
+function show(html){$("#infobody").innerHTML=html;$("#info").classList.add("open")}
+function preview(i){const c=CATS[i];show(`<div class="art">${c[0]}</div><h3>${T(c[1])}</h3><p>${T(c[2])}</p>`)}
+$("#close").onclick=()=>$("#info").classList.remove("open");
+
+function receipt(title,lines){
+ const ref="NX-"+Date.now().toString(36).toUpperCase();
+ const text=`NEXORA STUDIO\n${title}\nRef: ${ref}\n${lines.join("\n")}`, q=encodeURIComponent(text);
+ show(`<h3>${title}</h3><p style="white-space:pre-line;margin:14px 0">${esc(text)}</p><a class="btn" id="sendwa" target="_blank" href="${WA}?text=${q}">${T("হোয়াটসঅ্যাপে পাঠান|Send via WhatsApp")}</a><p><a class="pill" href="mailto:${EMAIL}?subject=${ref}&body=${q}">${T("ইমেইল করুন|Email")} ${EMAIL}</a></p>`);
+}
+$("#oform").onsubmit=e=>{e.preventDefault();const p=PLANS[$("#plan").value];$("#drawer").classList.remove("open");
+ receipt(T("অর্ডার রসিদ|Order receipt"),[`Name: ${$("#oname").value}`,`Package: ${p.n.split("|")[0]}`,`Total: ${taka(off(p.p))}`,`Promo: ${promo?promo.code:"-"}`,`Method: ${method}`,`Sender: ${$("#sender").value||"-"}`,`TrxID: ${$("#trx").value||"-"}`])};
+$("#cform").onsubmit=e=>{e.preventDefault();receipt(T("ফ্রি প্রিভিউ অনুরোধ|Free preview request"),[`Name: ${$("#fname").value}`,`Phone: ${$("#fphone").value}`,`Business: ${$("#fbiz").value||"-"}`,`Message: ${$("#fmsg").value||"-"}`])};
+
+/* Promo: read from promo-config.json */
+const config=fetch("./promo-config.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>codes=d.codes||[]).catch(()=>{if(location.protocol=="file:")codes=[{code:"NEXORA30",discountPercent:30,active:true,expires:"2027-01-31"}]});
+function roll(el,a,b){const s=performance.now();(function f(n){const k=Math.min((n-s)/1100,1);el.textContent=taka(a+(b-a)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(s)}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<70;i++){const s=document.createElement("i");s.className="spark";s.style.left=r.x+r.width/2+"px";s.style.top=r.y+r.height/2+"px";document.body.append(s);
+ const a=Math.random()*6.28,d=60+Math.random()*220;s.animate([{opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+90}px)`,opacity:0}],{duration:900+Math.random()*600,easing:"cubic-bezier(.1,.8,.3,1)"}).onfinish=()=>s.remove()}}
+async function applyCode(){
+ await config;
+ const v=$("#code").value.replace(/\s/g,"").toUpperCase();
+ const c=codes.find(x=>x.code.toUpperCase()==v&&x.active&&x.discountPercent>=5&&x.discountPercent<=90&&(!x.expires||Date.now()<=new Date(x.expires+"T23:59:59+06:00")));
+ if(!c)return toast(T("কোডটি সঠিক নয় বা মেয়াদ শেষ|Invalid or expired code"));
+ const before=PLANS.map(p=>off(p.p));promo=c;burst($("#apply"));render();
+ PLANS.forEach((p,i)=>roll($("#pr"+i),before[i],off(p.p)));
+ toast(T("ছাড় যুক্ত হয়েছে|Discount applied"));$("#promo").classList.remove("open");
+}
+$("#apply").onclick=applyCode;
+$("#code").onkeydown=e=>{if(e.key=="Enter")applyCode()};
+$("#skip").onclick=()=>$("#promo").classList.remove("open");
+$("#pill").onclick=()=>$("#promo").classList.add("open");
+$("#remove").onclick=()=>{promo=null;render();toast(T("কোড সরানো হয়েছে|Code removed"))};
+function setLang(l){lang=l;audio.pause();render();observe()}
+$$(".lang").forEach(b=>b.onclick=()=>setLang(lang=="bn"?"en":"bn"));
+$("#wa").href=WA;$("#fmail").textContent=EMAIL;$("#fmail").href="mailto:"+EMAIL;
+
+/* Voice */
+let audio=new Audio(), listening=false, rec=null, speaking=false;
+const orb=on=>{speaking=on;$("#jbtn").classList.toggle("talk",on);if(rec&&listening){if(on)rec.abort();else try{rec.start()}catch{}}};
+audio.onplay=()=>orb(true);audio.onpause=()=>orb(false);
+function say(msg){
+ const [bn,en]=msg.split("|"),t=lang=="bn"?bn:en;$("#jsay").textContent=t;
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=="bn"?"bn-BD":"en-US";
+ u.onstart=()=>orb(true);u.onend=u.onerror=()=>orb(false);speechSynthesis.speak(u);
+}
+function greet(){const src=`./audio/jarvis_agent_${lang}.wav`;if(!audio.src.endsWith(src.slice(1)))audio.src=src;
+ audio.play().catch(()=>say("নেক্সোরা স্টুডিওতে স্বাগতম। আমি জারভিস।|Welcome to Nexora Studio. I am Jarvis."))}
+$("#play").onclick=()=>audio.paused?greet():audio.pause();
+$("#jbtn").onclick=()=>{if($("#jp").classList.toggle("open"))greet();else audio.pause()};
+$("#mic").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return toast(T("Chrome ব্রাউজার ব্যবহার করুন|Please use Chrome"));
+ listening=!listening;$("#mic").classList.toggle("on",listening);
+ if(!listening){rec.abort();return}
+ audio.pause();
+ rec=new SR();rec.continuous=true;rec.lang=lang=="bn"?"bn-BD":"en-US";
+ rec.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;$("#jin").value=t;command(t)};
+ rec.onerror=e=>{if(e.error=="not-allowed"){listening=false;$("#mic").classList.remove("on");toast(T("মাইকের অনুমতি দিন|Allow the microphone"))}};
+ rec.onend=()=>{if(listening&&!speaking){rec.lang=lang=="bn"?"bn-BD":"en-US";setTimeout(()=>{try{rec.start()}catch{}},300)}};
+ rec.start();toast(T("শুনছি, স্যার|Listening"));
+};
+
+/* Jarvis virtual cursor */
+let jx=innerWidth-60,jy=innerHeight-60,queue=Promise.resolve();
+async function glide(el){
+ const c=$("#jc");c.style.display="block";el.scrollIntoView({behavior:"smooth",block:"center"});await wait(800);
+ const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,sx=jx,sy=jy,cx=(sx+x)/2+150,cy=Math.min(sy,y)-120,t0=performance.now();
+ await new Promise(done=>(function f(n){let k=Math.min((n-t0)/900,1);k=k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+  jx=(1-k)**2*sx+2*(1-k)*k*cx+k*k*x;jy=(1-k)**2*sy+2*(1-k)*k*cy+k*k*y;c.style.transform=`translate(${jx}px,${jy}px)`;
+  k<1?requestAnimationFrame(f):done()})(t0));
+ el.classList.add("halo");setTimeout(()=>el.classList.remove("halo"),1800);
+}
+async function tap(el){await glide(el);await wait(250);el.click()}
+async function type(el,text){await glide(el);el.focus();el.value="";for(const ch of text){el.value+=ch;await wait(90)}el.dispatchEvent(new Event("input",{bubbles:true}))}
+const closeAll=()=>{$$(".modal").forEach(m=>m.classList.remove("open"));$("#drawer").classList.remove("open")};
+
+function command(raw){queue=queue.then(()=>act(raw.trim())).catch(()=>{}).then(()=>setTimeout(()=>$("#jc").style.display="none",1500))}
+async function act(raw){
+ const s=raw.toLowerCase(),has=r=>r.test(s);
+ const digits=s.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+ const plan=has(/ultra|আল্ট্রা/)?2:has(/basic|বেসিক/)?0:1;
+ let m;
+ if(has(/তোমার নাম|আপনার নাম|আমার নাম (কী|কি)|your name|my name\?/))return say("আমি জারভিস, নেক্সোরা স্টুডিওর এআই অ্যাসিস্ট্যান্ট, ফয়েজ সিয়ামের তৈরি!|I am Jarvis, the AI assistant of Nexora Studio, made by Foyez Siam!");
+ if(m=raw.match(/(?:আমার নাম|my name is|write my name|my name)\s+(.+?)(?:\s+(?:লেখ|লিখ)\S*)?$/i)){
+  closeAll();const name=/ফয়েজ সিয়াম/.test(m[1])?"Foyez Siam":m[1];say("লিখছি, স্যার।|Writing it now.");return type($("#fname"),name)}
+ if(has(/ফোন|নম্বর|phone|number/)&&(m=digits.replace(/[\s-]/g,"").match(/01\d{9}/))){closeAll();return type($("#fphone"),m[0])}
+ if(has(/বন্ধ|close/)){closeAll();return say("বন্ধ করলাম।|Closed.")}
+ if(has(/স্কিপ|skip/))return tap($("#skip"));
+ if(has(/ইংরেজি|ইংলিশ|english/)){if(lang!="en")await tap($("#lang"));return say("ঠিক আছে|Switched to English.")}
+ if(has(/বাংলা|bangla|bengali/)){if(lang!="bn")await tap($("#lang"));return say("বাংলায় করলাম, স্যার।|Done.")}
+ if(has(/হোয়াটস|whats ?app/)){window.open(WA+"?text="+encodeURIComponent("Hello Nexora Studio"),"_blank");return glide($("#wa"))}
+ if(has(/জমা|রসিদ|submit|send/)){
+  const open=$("#drawer").classList.contains("open");return tap(open?$("#osend"):$("#cform button"))}
+ if(has(/promo|প্রোমো|কোড|code|nexora|নেক্সোরা ?৩০/)){
+  m=s.match(/nexora\s*\d+/);const code=m?m[0].replace(/\s/g,"").toUpperCase():/৩০|30/.test(s)?"NEXORA30":"";
+  closeAll();$("#promo").classList.add("open");if(!code)return say("কোডটি বলুন।|Please say the code.");
+  await type($("#code"),code);return tap($("#apply"))}
+ if(has(/অর্ডার|order|বিকাশ|bkash|নগদ|nagad|রকেট|rocket/)){
+  closeAll();await tap($("#buy"+plan));await wait(700);
+  const k=has(/নগদ|nagad/)?1:has(/রকেট|rocket/)?2:0;await tap($("#m"+k));
+  say("টাকা পাঠান এই নম্বরে, তারপর TrxID দিন।|Send the money to this number, then enter the TrxID.");return glide($("#how b"))}
+ if(has(/প্রাইস|দাম|প্যাকেজ|price|pricing|package/)){closeAll();say("এই যে তিনটি প্যাকেজ।|Here are the three packages.");return glide($("#p1"))}
+ if(has(/রেস্টুরেন্ট|restaurant/)){closeAll();return tap($("#cat0"))}
+ if(has(/সেলুন|salon/)){closeAll();return tap($("#cat1"))}
+ if(has(/যোগাযোগ|ফর্ম|contact|preview|প্রিভিউ/)){closeAll();return glide($("#cform"))}
+ if(has(/নিচে|down/))return scrollBy({top:innerHeight*.8,behavior:"smooth"});
+ if(has(/উপরে|ওপরে|up|top/))return scrollBy({top:-innerHeight*.8,behavior:"smooth"});
+ if(m=raw.match(/(?:লেখো|লেখ|লিখো|write|type)\s+(.+)/i)){closeAll();return type($("#fmsg"),m[1])}
+ say("বুঝতে পারিনি। বলুন: প্রাইস দেখাও।|I did not catch that. Say: show pricing.");
+}
+$("#jform").onsubmit=e=>{e.preventDefault();command($("#jin").value);$("#jin").value=""};
+
+/* Cursor, tilt, magnetic, scroll */
+let mx=0,my=0,rx=0,ry=0;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;$("#cd").style.transform=`translate(${mx}px,${my}px)`;
+ const c=e.target.closest(".card");
+ $$(".grid .card").forEach(x=>{if(x!==c)x.style.transform=""});
+ if(c){const r=c.getBoundingClientRect(),x=(mx-r.x)/r.width,y=(my-r.y)/r.height;c.style.setProperty("--x",x*100+"%");c.style.setProperty("--y",y*100+"%");
+  if(c.closest(".grid"))c.style.transform=`perspective(900px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`}
+ $$(".btn").forEach(b=>{b.style.transform=""});
+ const b=e.target.closest(".btn");if(b){const r=b.getBoundingClientRect();b.style.transform=`translate(${(mx-r.x-r.width/2)*.2}px,${(my-r.y-r.height/2)*.3}px)`}
+ const h=e.target.closest("a,button,[data-c]");$("#cr").classList.toggle("big",!!h);$("#cr").textContent=h?.dataset.c||"";
+});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;$("#cr").style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+addEventListener("scroll",()=>$("#bar").style.transform=`scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("hide");io.unobserve(e.target)}}));
+function observe(){$$(".grid .card").forEach(c=>{c.classList.add("hide");io.observe(c)})}
+render();observe();
+let n=0;const load=setInterval(()=>{n+=2;$("#pct").textContent=n+"%";if(n>=100){clearInterval(load);$("#pre").classList.add("done")}},50);
+
+/* Live 3D scene */
+(async()=>{try{
+ const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+ const small=innerWidth<700,R=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:!small,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,small?1.2:1.8));R.setSize(innerWidth,innerHeight);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);cam.position.z=12;
+ const fog=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0}},
+  vertexShader:"varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader:`uniform float t;varying vec2 u;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  void main(){vec2 p=u*5.;float v=n(p+t*.12)*.55+n(p*2.3-t*.18)*.3+n(p*5.+t*.1)*.15;
+  float e=smoothstep(.5,.15,distance(u,vec2(.5)));gl_FragColor=vec4(.11,.18,.27,v*v*e);}`});
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(60,36),fog);back.position.z=-8;scene.add(back);
+ const obsidian=new THREE.MeshPhysicalMaterial({color:0x0b0d14,metalness:.85,roughness:.14,clearcoat:1,transparent:true,opacity:.92,flatShading:true});
+ const edge=new THREE.LineBasicMaterial({color:0xD4AF37,transparent:true,opacity:.7});
+ const shapes=[[new THREE.OctahedronGeometry(2),4.5,.3,-1],[new THREE.IcosahedronGeometry(1),7.2,-2.4,-3],[new THREE.BoxGeometry(.8,4,.8),-7,1,-5],[new THREE.OctahedronGeometry(.7),1.5,3.2,-4],[new THREE.DodecahedronGeometry(.8),-5,-3,-4]].map(([g,x,y,z])=>{
+  const m=new THREE.Mesh(g,obsidian);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge));m.position.set(small?x*.35:x,y,z);m.userData.y=y;scene.add(m);return m});
+ const dust=(count,color,size)=>{const a=new Float32Array(count*3);for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*30;
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(p);return p};
+ const gold=dust(small?500:1600,0xF3E5AB,.045),ember=dust(small?60:180,0x8B1E24,.1);
+ scene.add(new THREE.AmbientLight(0x334466,1.2));
+ const moon=new THREE.DirectionalLight(0x4EA8DE,3);moon.position.set(-6,4,2);scene.add(moon);
+ const lamp=new THREE.PointLight(0xD4AF37,80,30);scene.add(lamp);
+ addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+ let last=scrollY,speed=0;
+ R.setAnimationLoop(ms=>{const t=ms/1000,px=(mx/innerWidth||.5)-.5,py=(my/innerHeight||.5)-.5,sc=scrollY/(document.body.scrollHeight-innerHeight);
+  speed=speed*.92+Math.abs(scrollY-last)*.0004;last=scrollY;fog.uniforms.t.value=t;
+  cam.position.x+=(px*2-cam.position.x)*.04;cam.position.y+=(-py*1.4-cam.position.y)*.04;cam.position.z+=(12-Math.sin(sc*Math.PI)*4-cam.position.z)*.04;cam.lookAt(0,0,-2);
+  lamp.position.set(px*16,-py*10,3);
+  shapes.forEach((m,i)=>{m.rotation.x+=.002+speed*.05;m.rotation.y+=.003+i*.0004;m.position.y=m.userData.y+Math.sin(t*.7+i)*.35;m.scale.setScalar(1+Math.sin(t+i*2)*.035)});
+  gold.rotation.y+=.0006+speed*.03;gold.position.y=Math.sin(t*.2)*.6;ember.rotation.y-=.001+speed*.02;
+  R.render(scene,cam)});
+}catch(e){$("#gl").style.background="radial-gradient(circle at 70% 40%,#182536,#020204 65%)"}})();
 </script>
 </body>
 </html>

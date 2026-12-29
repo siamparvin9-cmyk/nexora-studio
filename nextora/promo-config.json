@@ -1,0 +1,16 @@
+{
+  "_note": "Edit this file directly on GitHub to control promo codes. Only the GitHub repository owner can commit changes.",
+  "site": "NEXORA STUDIO",
+  "currency": "BDT",
+  "default_code_hint": false,
+  "codes": [
+    {
+      "code": "NEXORA30",
+      "discountPercent": 30,
+      "active": true,
+      "label_en": "Launch Special — 30% OFF",
+      "label_bn": "লঞ্চ স্পেশাল — ৩০% ছাড়",
+      "expires": "2027-01-31"
+    }
+  ]
+}
